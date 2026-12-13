@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Cerimonial Re9 — Equipe</title>
+<style>
+  :root{
+    --bg:#f4efe3; --panel:#fffdf7; --panel2:#f7ecd2; --ink:#221d12; --muted:#6f6450;
+    --line:#ddd2ba; --gold:#a9821a; --gold-bright:#c9a227; --deep:#0c1a10; --deep2:#16301d;
+    --green:#1e7a45; --green-bg:#dff2e4; --red:#b23a2e; --shadow:0 10px 28px rgba(34,29,18,.14);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10140f; --panel:#1a2019; --panel2:#242b20; --ink:#f3efe4; --muted:#b6ab93;
+      --line:#39412f; --gold:#d9b64a; --gold-bright:#c9a227; --deep:#081209; --deep2:#122716;
+      --green:#3ecf7c; --green-bg:#173524; --red:#ff8a7a; --shadow:0 10px 28px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:18px; line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:48px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+  .hidden{display:none !important}
+
+  /* ---------- entrada / sala ---------- */
+  .hero{
+    background:linear-gradient(150deg,var(--deep) 0%,var(--deep2) 70%);
+    color:#f7ecd2; padding:34px 20px 30px; text-align:center;
+    border-bottom:4px solid var(--gold-bright);
+  }
+  .hero .brand{font-family:Georgia,serif;font-size:clamp(38px,8vw,58px);letter-spacing:.04em;line-height:1}
+  .hero .brand b{color:var(--gold-bright);font-weight:700}
+  .hero .sub{margin-top:8px;font-size:clamp(18px,4vw,22px);color:#e8dcbc}
+  .hero .tag{margin:14px auto 0;max-width:640px;color:#cfc39f;font-size:17px}
+  .entry-grid{display:grid;gap:18px;margin-top:22px}
+  @media(min-width:760px){.entry-grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h2{font-size:26px;margin-bottom:8px}
+  .card p{margin:0 0 14px;color:var(--muted)}
+  .steps{margin:0 0 16px;padding-left:22px;color:var(--muted)}
+  .steps li{margin:6px 0}
+  label.flabel{display:block;font-weight:700;margin:14px 0 6px}
+  input[type="text"],input[type="search"],select,textarea{
+    width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;
+    background:var(--panel);font-size:19px;min-height:52px;
+  }
+  textarea{min-height:110px;resize:vertical;font-size:17px}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--gold-bright);outline-offset:1px;border-color:var(--gold)}
+  #codeInput{text-transform:uppercase;letter-spacing:.18em;font-size:26px;font-weight:800;text-align:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:2px solid var(--gold);background:var(--panel);color:var(--ink);
+    border-radius:14px;padding:12px 20px;font-weight:800;font-size:18px;text-decoration:none;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--deep2);border-color:var(--deep2);color:#f7ecd2}
+  .btn.gold{background:var(--gold-bright);border-color:var(--gold-bright);color:#221d12}
+  .btn.green{background:var(--green);border-color:var(--green);color:#fff}
+  .btn.danger{border-color:var(--red);color:var(--red)}
+  .btn.big{width:100%;font-size:21px;padding:16px 20px;border-radius:16px}
+  .btn.small{min-height:44px;padding:8px 14px;font-size:16px;border-radius:11px}
+  .warn{
+    margin-top:18px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;color:var(--ink);font-size:17px;
+  }
+  .error{color:var(--red);font-weight:700;min-height:26px;margin-top:10px}
+
+  /* ---------- topo do app ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;background:var(--deep);color:#f7ecd2;
+    border-bottom:3px solid var(--gold-bright);
+  }
+  .topbar-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .topbar .brand{font-family:Georgia,serif;font-size:27px;letter-spacing:.03em;margin-right:auto}
+  .topbar .brand b{color:var(--gold-bright)}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(247,236,210,.12);
+    border:1px solid rgba(247,236,210,.35);border-radius:999px;padding:8px 14px;font-size:16px;font-weight:700;
+  }
+  .dot{width:13px;height:13px;border-radius:50%;background:#e0a100;flex:none}
+  .dot.on{background:#3ecf7c}
+  .dot.off{background:#ff6b5e}
+  .planta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 14px}
+  .planta-row .lbl{font-weight:800;font-size:19px}
+  .seg{display:inline-flex;background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+  .seg button{border:0;background:transparent;padding:11px 18px;font-weight:800;font-size:18px;color:var(--muted)}
+  .seg button[aria-pressed="true"]{background:var(--deep2);color:#f7ecd2}
+  .planta-row select{width:auto;min-height:48px;font-size:17px;padding:8px 12px}
+
+  .invite{
+    background:var(--panel);border:2px solid var(--gold-bright);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);margin-bottom:18px;
+  }
+  .invite h2{font-size:25px;margin-bottom:6px}
+  .room-code{
+    font-size:clamp(36px,9vw,54px);font-weight:900;letter-spacing:.14em;text-align:center;
+    background:var(--panel2);border:2px dashed var(--gold);border-radius:16px;padding:12px 8px;margin:14px 0;
+    font-variant-numeric:tabular-nums;word-break:break-all;
+  }
+  .invite textarea{min-height:190px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .row > .grow{flex:1 1 220px}
+  .peer-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    background:var(--green-bg);color:var(--ink);border:1px solid var(--line);
+    border-radius:999px;padding:6px 13px;font-size:16px;font-weight:700;
+  }
+
+  /* ---------- módulos ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 20px}
+  .tab{
+    border:2px solid var(--line);background:var(--panel);border-radius:16px;padding:14px 8px;
+    text-align:center;color:var(--muted);
+  }
+  .tab .t{display:block;font-weight:900;font-size:clamp(17px,4.4vw,22px);color:var(--ink)}
+  .tab .s{display:block;font-size:15px;margin-top:2px}
+  .tab[aria-selected="true"]{background:var(--deep2);border-color:var(--deep2);color:#e8dcbc}
+  .tab[aria-selected="true"] .t{color:#f7ecd2}
+  .summary{font-size:20px;font-weight:800;margin:0 0 14px}
+  .summary .muted{color:var(--muted);font-weight:600}
+  .searchbar{
+    position:sticky;top:74px;z-index:30;background:var(--bg);padding:10px 0;
+    display:flex;gap:10px;
+  }
+  .searchbar input{flex:1}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .filters button{
+    border:2px solid var(--line);background:var(--panel);border-radius:999px;
+    padding:8px 16px;font-weight:800;font-size:16px;color:var(--muted);min-height:44px;
+  }
+  .filters button[aria-pressed="true"]{background:var(--gold-bright);border-color:var(--gold-bright);color:#221d12}
+
+  .mesa-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .mesa-card{
+    text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);width:100%;
+  }
+  .mesa-card .mesa-num{font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--gold)}
+  .mesa-card .formando{display:block;font-family:Georgia,serif;font-size:23px;font-weight:700;line-height:1.2;margin:4px 0 10px}
+  .mesa-card .count{font-size:20px;font-weight:900}
+  .mesa-card .bar{display:block;height:12px;background:var(--panel2);border-radius:999px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+  @media(max-width:700px){
+    .topbar{position:static}
+    .searchbar{top:0}
+  }
+  .mesa-card .bar i{display:block;height:100%;background:var(--gold-bright);border-radius:999px;transition:width .35s}
+  .mesa-card.complete{border-color:var(--green);background:var(--green-bg)}
+  .mesa-card.complete .bar i{background:var(--green)}
+  .mesa-card .done{color:var(--green);font-weight:900}
+  .empty{color:var(--muted);font-size:19px;padding:26px 6px;text-align:center}
+
+  .lista-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .guest-btn{
+    text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:14px;
+    padding:14px 16px;width:100%;min-height:64px;
+  }
+  .guest-btn .name{display:block;font-size:20px;font-weight:800;line-height:1.25}
+  .guest-btn .st{display:block;font-size:15px;color:var(--muted);margin-top:3px;font-weight:700}
+  .guest-btn.present{background:var(--green-bg);border-color:var(--green)}
+  .guest-btn.present .st{color:var(--green)}
+  .extra-tag{
+    display:inline-block;background:var(--gold-bright);color:#221d12;border-radius:999px;
+    font-size:13px;font-weight:900;padding:2px 9px;margin-left:8px;vertical-align:2px;
+  }
+  .addbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:20px}
+  .addbox h3{font-size:22px;margin-bottom:6px}
+  .addbox p{margin:0 0 12px;color:var(--muted)}
+
+  /* ---------- LED ---------- */
+  .led-stage{
+    aspect-ratio:16/9;border-radius:20px;overflow:hidden;position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    color:#f7ecd2;padding:28px;border:3px solid var(--deep);
+    background:radial-gradient(120% 140% at 50% 0%,#1d4028 0%,var(--deep) 65%);
+  }
+  .led-stage.theme-1{background:radial-gradient(120% 140% at 50% 0%,#3a2c08 0%,#171106 68%)}
+  .led-stage.theme-2{background:radial-gradient(120% 140% at 50% 0%,#232a4d 0%,#0d1024 68%)}
+  .led-stage.theme-3{background:radial-gradient(120% 140% at 50% 0%,#4d1f2a 0%,#20090f 68%)}
+  .led-stage .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:clamp(14px,2.6vw,20px);color:var(--gold-bright);font-weight:800}
+  .led-stage .led-title{font-family:Georgia,serif;font-size:clamp(34px,7.5vw,72px);line-height:1.08;margin:12px 0}
+  .led-stage .led-sub{font-size:clamp(18px,3.6vw,28px);color:#e8dcbc}
+  .led-stage .waiting-brand{font-family:Georgia,serif;font-size:clamp(44px,10vw,92px)}
+  .led-stage .waiting-brand b{color:var(--gold-bright)}
+  .led-controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .led-controls .btn{flex:1 1 140px}
+  .led-seq{display:grid;gap:10px;margin-top:6px}
+  .led-item{
+    display:flex;gap:12px;align-items:center;text-align:left;width:100%;
+    background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:13px 16px;
+  }
+  .led-item .n{font-weight:900;color:var(--gold);font-size:20px;min-width:34px}
+  .led-item .tt{font-weight:800;font-size:19px;display:block}
+  .led-item .ss{color:var(--muted);font-size:16px;display:block}
+  .led-item.now{border-color:var(--green);background:var(--green-bg)}
+  .led-item .del{margin-left:auto;flex:none}
+
+  /* ---------- ferramentas ---------- */
+  .tools{margin-top:34px}
+  .tools h2{font-size:27px;margin-bottom:12px}
+  details.tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-bottom:12px}
+  details.tool summary{font-weight:900;font-size:20px;padding:14px 0;cursor:pointer;min-height:48px}
+  details.tool .body{padding:0 0 18px}
+  details.tool p{color:var(--muted);margin:0 0 12px}
+  details.tool pre{
+    background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;
+    font-size:15px;overflow-x:auto;white-space:pre-wrap;
+  }
+  #reportText{min-height:220px;font-size:16px}
+
+  /* ---------- folha da mesa / confirmação ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(8,12,8,.62);z-index:80;
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  @media(min-width:760px){.overlay{align-items:center;padding:20px}}
+  .sheet{
+    background:var(--bg);width:100%;max-width:720px;max-height:92dvh;overflow-y:auto;
+    border-radius:22px 22px 0 0;padding:22px 18px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:var(--shadow);
+  }
+  @media(min-width:760px){.sheet{border-radius:22px}}
+  .sheet h2{font-size:29px;line-height:1.15}
+  .sheet .sub{color:var(--muted);font-weight:700;margin:4px 0 16px;font-size:18px}
+  .sheet-guests{display:grid;gap:10px}
+  .confirm-box{max-width:520px}
+  .confirm-box p{font-size:20px;margin:10px 0 20px}
+  .confirm-box .row .btn{flex:1}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(20px);z-index:120;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--deep);color:#f7ecd2;border:2px solid var(--gold-bright);
+    border-radius:14px;padding:13px 20px;font-weight:800;font-size:18px;max-width:min(92vw,560px);
+    text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ENTRADA ================= -->
+<div id="entry">
+  <header class="hero">
+    <div class="brand">Buffet <b>Re9</b></div>
+    <div class="sub">Cerimonial — Equipe</div>
+    <p class="tag">Mapa de mesas, lista de presença e painel de LED num sistema só,
+      sincronizado entre a recepção e a coordenação — sem ninguém entrar na conta da dona.</p>
+  </header>
+  <main class="wrap">
+    <div class="entry-grid">
+      <section class="card">
+        <h2>Sou a base</h2>
+        <p>Tablet da Re9 ou coordenação: crie a sala do evento e passe o código para a equipe.</p>
+        <ol class="steps">
+          <li>Toque em <b>Criar sala nova</b>.</li>
+          <li>Mostre ou envie o <b>código da sala</b> para as recepcionistas.</li>
+          <li>Tudo que for marcado num aparelho aparece nos outros, na hora.</li>
+        </ol>
+        <label class="flabel" for="roleEntry">Este aparelho é</label>
+        <select id="roleEntry">
+          <option value="Coordenação">Coordenação</option>
+          <option value="Tablet da Re9">Tablet da Re9</option>
+          <option value="Recepção">Recepção</option>
+          <option value="Telão LED">Telão LED</option>
+        </select>
+        <p style="height:6px"></p>
+        <button class="btn gold big" id="btnCreate" type="button">Criar sala nova</button>
+      </section>
+
+      <section class="card">
+        <h2>Recebi um convite</h2>
+        <p>Digite o código da sala que a coordenação te passou e entre direto no evento.</p>
+        <label class="flabel" for="codeInput">Código da sala</label>
+        <input id="codeInput" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off"
+               autocapitalize="characters" spellcheck="false" maxlength="14" />
+        <label class="flabel" for="roleJoin">Este aparelho é</label>
+        <select id="roleJoin">
+          <option value="Recepção">Recepção</option>
+          <option value="Coordenação">Coordenação</option>
+          <option value="Tablet da Re9">Tablet da Re9</option>
+          <option value="Telão LED">Telão LED</option>
+        </select>
+        <p style="height:6px"></p>
+        <button class="btn primary big" id="btnJoin" type="button">Entrar na sala</button>
+        <div class="error" id="entryError" role="alert"></div>
+      </section>
+    </div>
+    <div class="warn">
+      <b>Quem tem o código entra na sala</b> e vê as marcações do evento.
+      As marcações viajam criptografadas com esse código — só quem tem o código consegue ler.
+      Compartilhe só com a equipe da noite — e crie uma sala nova a cada evento.
+    </div>
+  </main>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="topbar-in">
+      <div class="brand">Buffet <b>Re9</b> · Cerimonial</div>
+      <span class="status"><span class="dot" id="statusDot"></span><span id="statusText">Conectando…</span></span>
+      <button class="btn gold small" id="btnInviteTop" type="button">Convidar equipe</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="planta-row">
+      <span class="lbl">Planta do dia:</span>
+      <span class="seg" role="group" aria-label="Planta do dia">
+        <button type="button" data-planta="baile" aria-pressed="true">Baile de Formatura</button>
+        <button type="button" data-planta="casamento" aria-pressed="false">Casamento</button>
+      </span>
+      <label style="font-weight:700">Este aparelho:
+        <select id="roleApp" aria-label="Papel deste aparelho">
+          <option value="Coordenação">Coordenação</option>
+          <option value="Tablet da Re9">Tablet da Re9</option>
+          <option value="Recepção">Recepção</option>
+          <option value="Telão LED">Telão LED</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="invite hidden" id="invitePanel" aria-label="Convidar equipe">
+      <h2>Convidar a equipe</h2>
+      <p style="color:var(--muted);margin:0">O convite abaixo já vai <b>completo numa mensagem só</b>:
+        o link para baixar o sistema e o código da sala. É só copiar e colar no WhatsApp da equipe.</p>
+      <div class="room-code" id="roomCodeBig">—</div>
+      <label class="flabel" for="inviteText">Texto pronto para enviar</label>
+      <textarea id="inviteText" readonly></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn gold" id="btnCopyInvite" type="button">Copiar convite</button>
+        <button class="btn" id="btnFollow" type="button" aria-pressed="true">Acompanhar troca de módulo: sim</button>
+        <button class="btn" id="btnCloseInvite" type="button">Fechar</button>
+      </div>
+      <div class="peer-chips" id="peerChips"></div>
+      <p style="color:var(--muted);margin:14px 0 0"><b>Quem tem o código entra e vê as marcações.</b>
+        Passe só para a equipe da noite.</p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Módulos do cerimonial">
+      <button class="tab" type="button" role="tab" data-module="mapa" aria-selected="true">
+        <span class="t">Mapa de Mesas</span><span class="s" id="subMapa"></span>
+      </button>
+      <button class="tab" type="button" role="tab" data-module="lista" aria-selected="false">
+        <span class="t">Lista de Presença</span><span class="s" id="subLista"></span>
+      </button>
+      <button class="tab" type="button" role="tab" data-module="led" aria-selected="false">
+        <span class="t">Painel de LED</span><span class="s" id="subLed"></span>
+      </button>
+    </nav>
+
+    <!-- MAPA -->
+    <section id="sec-mapa">
+      <p class="summary" id="mapaSummary"></p>
+      <div class="searchbar">
+        <input id="mapaSearch" type="search" placeholder="Buscar mesa, formando ou convidado…"
+               aria-label="Buscar no mapa de mesas" autocomplete="off" />
+        <button class="btn primary" id="mapaSearchBtn" type="button">OK</button>
+        <button class="btn" id="mapaClear" type="button">Limpar</button>
+      </div>
+      <div class="filters" id="mapaFilters">
+        <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-f="incompletas" aria-pressed="false">Incompletas</button>
+        <button type="button" data-f="completas" aria-pressed="false">Completas</button>
+      </div>
+      <div class="mesa-grid" id="mapaGrid"></div>
+    </section>
+
+    <!-- LISTA -->
+    <section id="sec-lista" class="hidden">
+      <p class="summary" id="listaSummary"></p>
+      <div class="searchbar">
+        <input id="listaSearch" type="search" placeholder="Buscar nome na lista…"
+               aria-label="Buscar na lista de presença" autocomplete="off" />
+        <button class="btn primary" id="listaSearchBtn" type="button">OK</button>
+        <button class="btn" id="listaClear" type="button">Limpar</button>
+      </div>
+      <div class="filters" id="listaFilters">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="presentes" aria-pressed="false">Presentes</button>
+        <button type="button" data-f="faltando" aria-pressed="false">Faltando</button>
+      </div>
+      <div class="lista-grid" id="listaGrid"></div>
+      <div class="addbox">
+        <h3>Chegou fora da lista?</h3>
+        <p>Digite o nome. Ele entra na lista já como presente, em todos os aparelhos.</p>
+        <div class="row">
+          <span class="grow"><input id="addListName" type="text" placeholder="Nome do convidado" autocomplete="off" /></span>
+          <button class="btn gold" id="btnAddList" type="button">Acrescentar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LED -->
+    <section id="sec-led" class="hidden">
+      <p class="summary">Telão <span class="muted">— comande daqui; o aparelho do LED acompanha na hora.</span></p>
+      <div class="led-stage" id="ledStage">
+        <div class="kicker" id="ledKicker">Buffet Re9</div>
+        <div class="led-title" id="ledTitle">Bem-vindos!</div>
+        <div class="led-sub" id="ledSub"></div>
+      </div>
+      <div class="led-controls">
+        <button class="btn" id="btnLedPrev" type="button">← Anterior</button>
+        <button class="btn gold" id="btnLedWait" type="button">Tela de espera</button>
+        <button class="btn primary" id="btnLedNext" type="button">Próximo →</button>
+        <button class="btn" id="btnLedPlay" type="button">▶ Reproduzir sequência</button>
+        <button class="btn" id="btnLedFull" type="button">Tela cheia do telão</button>
+      </div>
+      <h3 style="font-size:23px;margin:10px 0">Sequência da noite</h3>
+      <div class="led-seq" id="ledSeq"></div>
+      <div class="addbox">
+        <h3>Novo cartão no telão</h3>
+        <p>Ex.: “Parabéns, formandos!” — entra no fim da sequência, em todos os aparelhos.</p>
+        <label class="flabel" for="cardTitle">Título do cartão</label>
+        <input id="cardTitle" type="text" placeholder="Ex.: Hora da valsa" autocomplete="off" />
+        <label class="flabel" for="cardSub">Texto de apoio (opcional)</label>
+        <input id="cardSub" type="text" placeholder="Ex.: Formandos e padrinhos na pista" autocomplete="off" />
+        <p style="height:4px"></p>
+        <button class="btn gold" id="btnAddCard" type="button">Adicionar à sequência</button>
+      </div>
+    </section>
+
+    <!-- FERRAMENTAS -->
+    <section class="tools">
+      <h2>Ferramentas da noite</h2>
+
+      <details class="tool">
+        <summary>Importar mapa de mesas (colar texto)</summary>
+        <div class="body">
+          <p>Cole o mapa do cerimonial neste formato. Substitui as mesas atuais em todos os aparelhos da sala.</p>
+          <pre>Mesa 1 — Ana Beatriz Souza
+Carlos Souza; Maria Souza; Pedro Souza
+
+Mesa 2 — Bruno Almeida Prado
+Fernanda Prado; Jorge Prado; Sônia Prado</pre>
+          <textarea id="mapaImport" placeholder="Cole aqui o mapa de mesas…"></textarea>
+          <p style="height:4px"></p>
+          <button class="btn gold" id="btnImportMapa" type="button">Importar mapa</button>
+        </div>
+      </details>
+
+      <details class="tool">
+        <summary>Importar lista de presença (colar texto)</summary>
+        <div class="body">
+          <p>Um nome por linha (ou separados por ; ). Substitui a lista atual em todos os aparelhos da sala.</p>
+          <textarea id="listaImport" placeholder="Cole aqui a lista de convidados…"></textarea>
+          <p style="height:4px"></p>
+          <button class="btn gold" id="btnImportLista" type="button">Importar lista</button>
+        </div>
+      </details>
+
+      <details class="tool" id="reportTool">
+        <summary>Relatório da noite</summary>
+        <div class="body">
+          <p>Resumo de presentes e faltantes do mapa e da lista, pronto para copiar ou baixar.</p>
+          <button class="btn primary" id="btnGenReport" type="button">Gerar relatório</button>
+          <p style="height:4px"></p>
+          <textarea id="reportText" readonly placeholder="O relatório aparece aqui…"></textarea>
+          <div class="row" style="margin-top:12px">
+            <button class="btn gold" id="btnCopyReport" type="button">Copiar relatório</button>
+            <button class="btn" id="btnDownloadReport" type="button">Baixar arquivo</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="tool">
+        <summary>Zerar / recomeçar</summary>
+        <div class="body">
+          <p>Vale para a sala inteira, em todos os aparelhos.</p>
+          <div class="row">
+            <button class="btn danger" id="btnResetMarks" type="button">Zerar marcações</button>
+            <button class="btn danger" id="btnRestoreSeed" type="button">Voltar aos nomes de teste</button>
+            <button class="btn" id="btnLeave" type="button">Sair desta sala</button>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<!-- folha da mesa -->
+<div class="overlay hidden" id="sheetOverlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h2 id="sheetTitle"></h2>
+    <p class="sub" id="sheetSub"></p>
+    <div class="sheet-guests" id="sheetGuests"></div>
+    <div class="addbox">
+      <h3>Chegou fora da lista?</h3>
+      <p>Entra nesta mesa já como presente.</p>
+      <div class="row">
+        <span class="grow"><input id="addMapName" type="text" placeholder="Nome do convidado" autocomplete="off" /></span>
+        <button class="btn gold" id="btnAddMap" type="button">Acrescentar</button>
+      </div>
+    </div>
+    <p style="height:6px"></p>
+    <button class="btn primary big" id="btnCloseSheet" type="button">Voltar ao mapa</button>
+  </div>
+</div>
+
+<!-- confirmação -->
+<div class="overlay hidden" id="confirmOverlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="sheet confirm-box">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText"></p>
+    <div class="row">
+      <button class="btn" id="btnConfirmNo" type="button">Não</button>
+      <button class="btn green" id="btnConfirmYes" type="button">Sim, pode</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* Link de download do sistema que vai dentro do convite da equipe.
+     Para trocar quando vencer, altere só esta linha. */
+  var DOWNLOAD_LINK = "https://muse.ai/files/1337074176161775/1644543846976398/wge9vd7ckdxoy83dxnn8gh71/cerimonial-re9-equipe.html";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function norm(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function nowTime(){
+    var d = new Date();
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+  function uid(p){
+    var a = new Uint8Array(6);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else for (var i = 0; i < 6; i++) a[i] = Math.floor(Math.random() * 256);
+    var s = ""; for (var j = 0; j < 6; j++) s += ("0" + a[j].toString(16)).slice(-2);
+    return p + s;
+  }
+
+  /* ================= dados de teste (fictícios) ================= */
+  function guest(id, name){ return { id:id, name:name, present:false, time:"", extra:false }; }
+  function seedState(){
+    var rawTables = [
+      ["1","Ana Beatriz Souza",["Carlos Souza","Maria Souza","Pedro Souza","Lúcia Souza","Rafael Souza"]],
+      ["2","Bruno Almeida Prado",["Fernanda Prado","Jorge Prado","Sônia Prado","Tiago Prado"]],
+      ["3","Camila Ferreira Lima",["Roberto Lima","Débora Lima","Felipe Lima","Aline Lima","Marcos Lima"]],
+      ["4","Diego Martins Rocha",["Paula Rocha","André Rocha","Beatriz Rocha","Caio Rocha","Renata Rocha"]],
+      ["5","Eduarda Santos Melo",["Hugo Melo","Ivone Melo","Leandro Melo","Priscila Melo"]],
+      ["6","Felipe Carvalho Dias",["Gisele Dias","Otávio Dias","Vanessa Dias","Bruno Dias","Clara Dias"]],
+      ["7","Gabriela Nunes Freitas",["Igor Freitas","Júlia Freitas","Kléber Freitas","Larissa Freitas"]],
+      ["8","Henrique Barros Vieira",["Mônica Vieira","Nelson Vieira","Olga Vieira","Paulo Vieira","Queila Vieira"]]
+    ];
+    var tables = rawTables.map(function(r, ti){
+      var tid = "t" + (ti + 1);
+      var names = [r[1]].concat(r[2]);
+      return { id:tid, mesa:r[0], formando:r[1],
+        guests: names.map(function(n, gi){ return guest(tid + "g" + (gi + 1), n); }) };
+    });
+    var rawList = ["Adriana Costa","Bernardo Alves","Carolina Mendes","Daniel Ribeiro","Elisa Cardoso",
+      "Fábio Teixeira","Giovana Ramos","Heitor Barbosa","Isabela Farias","João Pedro Sales",
+      "Karina Duarte","Lucas Peixoto","Mariana Couto","Nicolas Braga","Olivia Siqueira",
+      "Patrícia Lemos","Rodrigo Tavares","Sabrina Moraes","Thiago Quintela","Valentina Reis",
+      "Wesley Amaral","Yasmin Cordeiro","Zeca Moreira","Alice Fontoura"];
+    return {
+      planta:"baile", module:"mapa",
+      tables:tables,
+      list: rawList.map(function(n, i){ return guest("l" + (i + 1), n); }),
+      ledCards:[
+        { id:"c1", kicker:"Buffet Re9", title:"Bem-vindos!", sub:"" },
+        { id:"c2", kicker:"Foto da noite", title:"A turma reunida", sub:"Aqui entra a foto oficial" },
+        { id:"c3", kicker:"Homenagem", title:"Parabéns!", sub:"Uma noite para ficar na memória" },
+        { id:"c4", kicker:"Vídeo", title:"Retrospectiva", sub:"Aqui entra o vídeo da noite" },
+        { id:"c5", kicker:"Buffet Re9", title:"Aproveitem a festa!", sub:"Obrigado pela presença" }
+      ],
+      ledIndex:-1, ledPlaying:false, ledPlayingBy:""
+    };
+  }
+
+  var state = seedState();
+  var stateVersion = 1;
+
+  /* ================= sala / sincronização ================= */
+  var me = uid("d");
+  var roomCode = "", topic = "", roomKey = null;
+  var isHost = false, authority = false, synced = false;
+  var role = "Coordenação", followModule = true;
+  var es = null, connected = false, connectCount = 0;
+  var peers = {};              /* id -> {role, last} */
+  var seenMsgs = {};           /* dedupe */
+  var chunks = {};             /* chunkId -> {parts:[], n, got} */
+  var publishChain = Promise.resolve(), inboundChain = Promise.resolve();
+  var lastStateRequest = 0, joinTimer = null, heartbeatTimer = null, ledTimer = null;
+  var openTableId = null, mapaFilter = "todas", listaFilter = "todos";
+  var mapaQuery = "", listaQuery = "";
+
+  function formatCode(c){
+    return c.replace(/(.{4})(?=.)/g, "$1-");
+  }
+  function cleanCode(s){ return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function genCode(){
+    var alpha = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "", a = new Uint8Array(12);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else for (var i = 0; i < 12; i++) a[i] = Math.floor(Math.random() * 256);
+    for (var j = 0; j < 12; j++) out += alpha[a[j] % alpha.length];
+    return out;
+  }
+
+  /* O código da sala é também a chave: o canal público só carrega texto
+     criptografado (AES-GCM) e um tópico derivado por hash — sem o código,
+     ninguém lê nomes nem marcações. */
+  function b64url(buf){
+    var bytes = new Uint8Array(buf), s = "";
+    for (var i = 0; i < bytes.length; i += 8192)
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64url(s){
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function deriveRoom(code){
+    if (!window.crypto || !crypto.subtle)
+      return Promise.reject(new Error("sem criptografia neste aparelho"));
+    var enc = new TextEncoder();
+    return Promise.all([
+      crypto.subtle.digest("SHA-256", enc.encode("re9-topic-" + code)),
+      crypto.subtle.digest("SHA-256", enc.encode("re9-salt-" + code)),
+      crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"])
+    ]).then(function(r){
+      var hex = "";
+      new Uint8Array(r[0]).forEach(function(b){ hex += ("0" + b.toString(16)).slice(-2); });
+      topic = "re9-" + hex.slice(0, 28);
+      return crypto.subtle.deriveKey(
+        { name:"PBKDF2", salt:r[1], iterations:60000, hash:"SHA-256" },
+        r[2], { name:"AES-GCM", length:256 }, false, ["encrypt", "decrypt"]);
+    }).then(function(key){ roomKey = key; });
+  }
+  function encryptBody(plain){
+    var iv = new Uint8Array(12);
+    crypto.getRandomValues(iv);
+    return crypto.subtle.encrypt({ name:"AES-GCM", iv:iv }, roomKey,
+      new TextEncoder().encode(plain)).then(function(ct){
+        return JSON.stringify({ e:1, iv:b64url(iv), d:b64url(ct) });
+      });
+  }
+  function decryptBody(text){
+    var env;
+    try { env = JSON.parse(text); } catch(e){ return Promise.resolve(null); }
+    if (!env || env.e !== 1 || !roomKey) return Promise.resolve(null);
+    return crypto.subtle.decrypt({ name:"AES-GCM", iv:unb64url(env.iv) },
+      roomKey, unb64url(env.d)).then(function(pt){
+        return new TextDecoder().decode(pt);
+      }).catch(function(){ return null; });
+  }
+
+  function publish(msg){
+    if (!topic || !roomKey) return;
+    msg.from = me;
+    msg.mid = uid("m");
+    var body = JSON.stringify(msg), roomTopic = topic;
+    publishChain = publishChain.then(function(){
+      return encryptBody(body);
+    }).then(function(sealed){
+      var parts = [];
+      if (sealed.length <= 2400) parts = [sealed];
+      else {
+        var cid = uid("k"), n = Math.ceil(sealed.length / 2000);
+        for (var i = 0; i < n; i++)
+          parts.push(JSON.stringify({ c:cid, i:i, n:n,
+            d:sealed.slice(i * 2000, (i + 1) * 2000) }));
+      }
+      var chain = Promise.resolve();
+      parts.forEach(function(part){
+        chain = chain.then(function(){ return postPart(part, 0, roomTopic); });
+      });
+      return chain;
+    }).catch(function(){
+      toast("Não consegui criptografar a marcação — ela ficou só neste aparelho.");
+    });
+  }
+  function postPart(part, attempt, roomTopic){
+    return fetch("https://ntfy.sh/" + roomTopic, {
+      method:"POST", headers:{ "Content-Type":"text/plain" }, body:part
+    }).then(function(res){
+      if (!res.ok) throw new Error("http " + res.status);
+    }).catch(function(){
+      if (attempt < 2) return new Promise(function(r){ setTimeout(r, 1500); })
+        .then(function(){ return postPart(part, attempt + 1, roomTopic); });
+      toast("Sem conexão agora — a marcação ficou neste aparelho e tenta de novo ao reconectar.");
+    }).then(function(){
+      return new Promise(function(r){ setTimeout(r, 160); });
+    });
+  }
+
+  function bump(){ stateVersion++; return stateVersion; }
+  function publishState(to){
+    publish({ type:"state", to:to || "", v:stateVersion, state:state });
+  }
+  function requestState(force){
+    var now = Date.now();
+    if (!force && now - lastStateRequest < 12000) return;
+    lastStateRequest = now;
+    publish({ type:"request-state" });
+  }
+  function heartbeat(){
+    publish({ type:"heartbeat", role:role, v:stateVersion, authority:authority });
+  }
+
+  function connect(){
+    if (es) { try { es.close(); } catch(e){} }
+    var since = Math.floor(Date.now() / 1000) - 20;
+    es = new EventSource("https://ntfy.sh/" + topic + "/sse?since=" + since);
+    es.onopen = function(){
+      connected = true; connectCount++;
+      renderStatus();
+      publish({ type:"hello", role:role, v:stateVersion });
+      heartbeat();
+      if (!authority) requestState(true);
+      else if (connectCount > 1) requestState(false);
+    };
+    es.onerror = function(){ connected = false; renderStatus(); };
+    es.onmessage = function(ev){
+      var envelope;
+      try { envelope = JSON.parse(ev.data); } catch(e){ return; }
+      if (!envelope || envelope.event !== "message" || !envelope.message) return;
+      var wire = envelope.message;
+      inboundChain = inboundChain.then(function(){ return handleWire(wire); });
+    };
+  }
+
+  function handleWire(wire){
+    var parsed;
+    try { parsed = JSON.parse(wire); } catch(e){ return Promise.resolve(); }
+    if (parsed && parsed.c){
+      var c = chunks[parsed.c] || (chunks[parsed.c] = { parts:[], n:parsed.n, got:0 });
+      if (c.parts[parsed.i] === undefined){ c.parts[parsed.i] = parsed.d; c.got++; }
+      if (c.got < c.n) return Promise.resolve();
+      delete chunks[parsed.c];
+      wire = c.parts.join("");
+    }
+    return decryptBody(wire).then(function(plain){
+      if (!plain) return; /* sem o código da sala, não lê — ignora */
+      var msg;
+      try { msg = JSON.parse(plain); } catch(e){ return; }
+      if (!msg || msg.from === me) return;
+      if (msg.mid){
+        if (seenMsgs[msg.mid]) return;
+        seenMsgs[msg.mid] = 1;
+      }
+      handleMessage(msg);
+    });
+  }
+
+  function notePeer(msg){
+    if (msg.from) peers[msg.from] = { role:msg.role || "Equipe", last:Date.now() };
+    renderStatus(); renderPeers();
+  }
+
+  function handleMessage(msg){
+    if (!msg || msg.from === me) return;
+    switch (msg.type){
+      case "hello":
+        notePeer(msg);
+        heartbeat(); /* apresenta-se para quem acabou de entrar */
+        break;
+      case "heartbeat":
+        notePeer(msg);
+        if (synced && msg.v > stateVersion) requestState(false);
+        break;
+      case "request-state":
+        if (authority) publishState(msg.from);
+        break;
+      case "state":
+        if (msg.to && msg.to !== me && synced) return;
+        if (!synced || msg.v > stateVersion){
+          state = msg.state;
+          stateVersion = msg.v;
+          synced = true; authority = true;
+          if (joinTimer){ clearTimeout(joinTimer); joinTimer = null; }
+          renderAll();
+          toast("Conectado à sala — marcações sincronizadas.");
+        }
+        break;
+      case "presence-map": {
+        var g = findMapGuest(msg.tableId, msg.guestId);
+        if (g){ g.present = !!msg.present; g.time = msg.time || ""; }
+        stateVersion = Math.max(stateVersion, msg.v || 0);
+        renderMapa(); renderTabs(); renderSheet();
+        break;
+      }
+      case "add-map-guest": {
+        var t = findTable(msg.tableId);
+        if (t && !findMapGuest(msg.tableId, msg.guest.id)) t.guests.push(msg.guest);
+        stateVersion = Math.max(stateVersion, msg.v || 0);
+        renderMapa(); renderTabs(); renderSheet();
+        toast(msg.guest.name + " acrescentado(a) à Mesa " + (t ? t.mesa : "") + ".");
+        break;
+      }
+      case "presence-list": {
+        var lg = findListGuest(msg.guestId);
+        if (lg){ lg.present = !!msg.present; lg.time = msg.time || ""; }
+        stateVersion = Math.max(stateVersion, msg.v || 0);
+        renderLista(); renderTabs();
+        break;
+      }
+      case "add-list-guest":
+        if (!findListGuest(msg.guest.id)) state.list.push(msg.guest);
+        stateVersion = Math.max(stateVersion, msg.v || 0);
+        renderLista(); renderTabs();
+        toast(msg.guest.name + " acrescentado(a) à lista.");
+        break;
+      case "planta":
+        state.planta = msg.planta;
+        if (msg.module && followModule) state.module = msg.module;
+        stateVersion = Math.max(stateVersion, msg.v || 0);
+        renderAll();
+        break;
+      case "module":
+        if (followModule){ state.module = msg.module; renderAll(); }
+        stateVersion = Math.max(stateVersion, msg.v || 0);
+        break;
+      case "led":
+        state.ledIndex = msg.index;
+        state.ledPlaying = !!msg.playing;
+        state.ledPlayingBy = msg.playingBy || "";
+        stateVersion = Math.max(stateVersion, msg.v || 0);
+        renderLed(); renderTabs();
+        break;
+      case "led-cards":
+        state.ledCards = msg.cards;
+        if (state.ledIndex >= state.ledCards.length) state.ledIndex = state.ledCards.length - 1;
+        stateVersion = Math.max(stateVersion, msg.v || 0);
+        renderLed(); renderTabs();
+        break;
+    }
+  }
+
+  function joinRoom(code, host, chosenRole){
+    roomCode = code; isHost = host; role = chosenRole;
+    topic = ""; roomKey = null;
+    authority = host; synced = host;
+    $("roleApp").value = role;
+    $("entry").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("roomCodeBig").textContent = formatCode(code);
+    $("inviteText").value =
+      "Equipe Re9 — Cerimonial de hoje\n\n" +
+      "1) Baixe o sistema neste link:\n" + DOWNLOAD_LINK + "\n\n" +
+      "2) Abra o arquivo baixado no navegador do celular.\n\n" +
+      "3) Toque em \"Recebi um convite\" e digite o código da sala: " + formatCode(code) + "\n\n" +
+      "Aí é só operar: o que você marcar aparece para todo mundo na hora.";
+    if (host) $("invitePanel").classList.remove("hidden");
+    try { history.replaceState(null, "", "#sala=" + formatCode(code)); } catch(e){}
+    renderAll(); renderStatus(); renderPeers();
+    deriveRoom(code).then(function(){
+      if (roomCode === code) connect();
+    }).catch(function(){
+      toast("Este aparelho não abriu a criptografia da sala. Tente outro navegador atualizado.");
+      $("app").classList.add("hidden");
+      $("entry").classList.remove("hidden");
+    });
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    heartbeatTimer = setInterval(function(){
+      heartbeat();
+      var cutoff = Date.now() - 55000, changed = false;
+      Object.keys(peers).forEach(function(id){
+        if (peers[id].last < cutoff){ delete peers[id]; changed = true; }
+      });
+      if (changed){ renderStatus(); renderPeers(); }
+    }, 20000);
+    if (!host){
+      joinTimer = setTimeout(function(){
+        if (!synced){
+          synced = true; authority = true;
+          toast("Você é o primeiro aparelho desta sala. Confira o código com a coordenação.");
+          renderStatus();
+        }
+      }, 4500);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* ================= busca de registros ================= */
+  function findTable(id){
+    for (var i = 0; i < state.tables.length; i++) if (state.tables[i].id === id) return state.tables[i];
+    return null;
+  }
+  function findMapGuest(tableId, guestId){
+    var t = findTable(tableId); if (!t) return null;
+    for (var i = 0; i < t.guests.length; i++) if (t.guests[i].id === guestId) return t.guests[i];
+    return null;
+  }
+  function findListGuest(id){
+    for (var i = 0; i < state.list.length; i++) if (state.list[i].id === id) return state.list[i];
+    return null;
+  }
+  function mapaCounts(){
+    var total = 0, present = 0, complete = 0;
+    state.tables.forEach(function(t){
+      var p = t.guests.filter(function(g){ return g.present; }).length;
+      total += t.guests.length; present += p;
+      if (t.guests.length && p === t.guests.length) complete++;
+    });
+    return { total:total, present:present, complete:complete };
+  }
+  function listaCounts(){
+    return { total:state.list.length,
+      present:state.list.filter(function(g){ return g.present; }).length };
+  }
+  function plantaLabel(){ return state.planta === "casamento" ? "Casamento" : "Baile de Formatura"; }
+
+  /* ================= render ================= */
+  function renderStatus(){
+    var dot = $("statusDot"), txt = $("statusText");
+    var n = Object.keys(peers).length + 1;
+    if (!roomCode){ txt.textContent = "Sem sala"; dot.className = "dot off"; return; }
+    if (!connected){
+      dot.className = "dot off";
+      txt.textContent = "Reconectando à sala " + formatCode(roomCode) + "…";
+    } else if (!synced){
+      dot.className = "dot";
+      txt.textContent = "Entrando na sala " + formatCode(roomCode) + "…";
+    } else {
+      dot.className = "dot on";
+      txt.textContent = "Conectado à sala " + formatCode(roomCode) + " · " +
+        n + (n === 1 ? " aparelho" : " aparelhos");
+    }
+  }
+  function renderPeers(){
+    var chips = ['<span class="chip">Este aparelho: ' + esc(role) + "</span>"];
+    Object.keys(peers).forEach(function(id){
+      chips.push('<span class="chip">' + esc(peers[id].role) + "</span>");
+    });
+    $("peerChips").innerHTML = chips.join("");
+  }
+  function renderTabs(){
+    var mc = mapaCounts(), lc = listaCounts();
+    $("subMapa").textContent = mc.present + " de " + mc.total + " presentes";
+    $("subLista").textContent = lc.present + " de " + lc.total + " presentes";
+    $("subLed").textContent = state.ledIndex < 0 ? "tela de espera"
+      : "cartão " + (state.ledIndex + 1) + " de " + state.ledCards.length;
+    document.querySelectorAll(".tab").forEach(function(tab){
+      tab.setAttribute("aria-selected", tab.dataset.module === state.module ? "true" : "false");
+    });
+    ["mapa","lista","led"].forEach(function(m){
+      $("sec-" + m).classList.toggle("hidden", state.module !== m);
+    });
+    document.querySelectorAll("[data-planta]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.planta === state.planta ? "true" : "false");
+    });
+  }
+  function guestBtnHtml(g, attrs){
+    return '<button type="button" class="guest-btn' + (g.present ? " present" : "") + '" ' + attrs + ">" +
+      '<span class="name">' + esc(g.name) +
+        (g.extra ? '<span class="extra-tag">acrescentado</span>' : "") + "</span>" +
+      '<span class="st">' + (g.present
+        ? "✓ Presente" + (g.time ? " · chegou às " + esc(g.time) : "")
+        : "Toque para marcar presença") + "</span></button>";
+  }
+  function renderMapa(){
+    var mc = mapaCounts();
+    $("mapaSummary").innerHTML = "Mapa de Mesas — " + mc.present + " de " + mc.total +
+      ' presentes <span class="muted">· ' + mc.complete + " de " + state.tables.length +
+      " mesas completas · " + esc(plantaLabel()) + "</span>";
+    var q = norm(mapaQuery);
+    var html = "";
+    state.tables.forEach(function(t){
+      var p = t.guests.filter(function(g){ return g.present; }).length;
+      var complete = t.guests.length > 0 && p === t.guests.length;
+      if (mapaFilter === "completas" && !complete) return;
+      if (mapaFilter === "incompletas" && complete) return;
+      if (q){
+        var hay = norm("mesa " + t.mesa + " " + t.formando + " " +
+          t.guests.map(function(g){ return g.name; }).join(" "));
+        if (hay.indexOf(q) === -1) return;
+      }
+      var pct = t.guests.length ? Math.round(p * 100 / t.guests.length) : 0;
+      html += '<button type="button" class="mesa-card' + (complete ? " complete" : "") +
+        '" data-table="' + esc(t.id) + '">' +
+        '<span class="mesa-num">Mesa ' + esc(t.mesa) + "</span>" +
+        '<span class="formando">' + esc(t.formando) + "</span>" +
+        '<span class="count">' + p + " de " + t.guests.length + " presentes</span>" +
+        (complete ? ' <span class="done">✓ mesa completa</span>' : "") +
+        '<span class="bar"><i style="width:' + pct + '%"></i></span></button>';
+    });
+    $("mapaGrid").innerHTML = html ||
+      '<p class="empty">Nenhuma mesa encontrada. Limpe a busca para ver todas.</p>';
+    document.querySelectorAll("[data-table]").forEach(function(card){
+      card.addEventListener("click", function(){ openSheet(card.dataset.table); });
+    });
+  }
+  function renderLista(){
+    var lc = listaCounts();
+    $("listaSummary").innerHTML = "Lista de Presença — " + lc.present + " de " + lc.total +
+      ' presentes <span class="muted">· faltam ' + (lc.total - lc.present) + "</span>";
+    var q = norm(listaQuery), html = "";
+    state.list.forEach(function(g){
+      if (listaFilter === "presentes" && !g.present) return;
+      if (listaFilter === "faltando" && g.present) return;
+      if (q && norm(g.name).indexOf(q) === -1) return;
+      html += guestBtnHtml(g, 'data-list-guest="' + esc(g.id) + '"');
+    });
+    $("listaGrid").innerHTML = html ||
+      '<p class="empty">Nenhum nome encontrado. Limpe a busca para ver a lista toda.</p>';
+    document.querySelectorAll("[data-list-guest]").forEach(function(btn){
+      btn.addEventListener("click", function(){ toggleListGuest(btn.dataset.listGuest); });
+    });
+  }
+  function renderLed(){
+    var stage = $("ledStage");
+    if (state.ledIndex < 0 || !state.ledCards[state.ledIndex]){
+      stage.className = "led-stage";
+      $("ledKicker").textContent = plantaLabel();
+      $("ledTitle").innerHTML = '<span class="waiting-brand">Buffet <b>Re9</b></span>';
+      $("ledSub").textContent = "Sejam bem-vindos!";
+    } else {
+      var card = state.ledCards[state.ledIndex];
+      stage.className = "led-stage theme-" + (state.ledIndex % 4);
+      $("ledKicker").textContent = card.kicker || "Buffet Re9";
+      $("ledTitle").textContent = card.title;
+      $("ledSub").textContent = card.sub || "";
+    }
+    $("btnLedPlay").textContent = state.ledPlaying ? "⏸ Pausar sequência" : "▶ Reproduzir sequência";
+    var html = "";
+    state.ledCards.forEach(function(card, i){
+      html += '<div class="led-item' + (i === state.ledIndex ? " now" : "") + '">' +
+        '<span class="n">' + (i + 1) + "</span>" +
+        '<button type="button" class="btn small" data-led-show="' + i + '">Mostrar</button>' +
+        "<span><span class=\"tt\">" + esc(card.title) + "</span>" +
+        (card.sub ? '<span class="ss">' + esc(card.sub) + "</span>" : "") + "</span>" +
+        (i === state.ledIndex ? '<span class="chip">no telão</span>' : "") +
+        '<button type="button" class="btn small danger del" data-led-del="' + i +
+          '" aria-label="Remover cartão ' + esc(card.title) + '">Remover</button></div>';
+    });
+    $("ledSeq").innerHTML = html;
+    document.querySelectorAll("[data-led-show]").forEach(function(b){
+      b.addEventListener("click", function(){ setLed(parseInt(b.dataset.ledShow, 10), false); });
+    });
+    document.querySelectorAll("[data-led-del]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = parseInt(b.dataset.ledDel, 10);
+        if (state.ledCards.length <= 1){ toast("A sequência precisa de pelo menos um cartão."); return; }
+        confirmAction("Remover cartão?", "“" + state.ledCards[i].title +
+          "” sai da sequência em todos os aparelhos.", function(){
+          state.ledCards.splice(i, 1);
+          if (state.ledIndex >= state.ledCards.length) state.ledIndex = state.ledCards.length - 1;
+          publish({ type:"led-cards", cards:state.ledCards, v:bump() });
+          renderLed(); renderTabs();
+        });
+      });
+    });
+    manageLedTimer();
+  }
+  function renderSheet(){
+    if (!openTableId) return;
+    var t = findTable(openTableId);
+    if (!t){ closeSheet(); return; }
+    var p = t.guests.filter(function(g){ return g.present; }).length;
+    $("sheetTitle").textContent = "Mesa " + t.mesa + " — " + t.formando;
+    $("sheetSub").textContent = p + " de " + t.guests.length + " presentes" +
+      (p === t.guests.length && t.guests.length ? " · ✓ mesa completa" : "") +
+      " · toque no nome para marcar";
+    $("sheetGuests").innerHTML = t.guests.map(function(g){
+      return guestBtnHtml(g, 'data-map-guest="' + esc(g.id) + '"');
+    }).join("");
+    document.querySelectorAll("[data-map-guest]").forEach(function(btn){
+      btn.addEventListener("click", function(){ toggleMapGuest(t.id, btn.dataset.mapGuest); });
+    });
+  }
+  function renderAll(){
+    renderTabs(); renderMapa(); renderLista(); renderLed(); renderSheet(); renderStatus();
+  }
+
+  /* ================= ações locais (publicam p/ sala) ================= */
+  function toggleMapGuest(tableId, guestId){
+    var g = findMapGuest(tableId, guestId); if (!g) return;
+    g.present = !g.present;
+    g.time = g.present ? nowTime() : "";
+    publish({ type:"presence-map", tableId:tableId, guestId:guestId,
+      present:g.present, time:g.time, v:bump() });
+    renderMapa(); renderTabs(); renderSheet();
+    toast(g.present ? g.name + " presente ✓" : g.name + " desmarcado.");
+  }
+  function toggleListGuest(guestId){
+    var g = findListGuest(guestId); if (!g) return;
+    g.present = !g.present;
+    g.time = g.present ? nowTime() : "";
+    publish({ type:"presence-list", guestId:guestId,
+      present:g.present, time:g.time, v:bump() });
+    renderLista(); renderTabs();
+    toast(g.present ? g.name + " presente ✓" : g.name + " desmarcado.");
+  }
+  function addExtraGuest(name, where, tableId){
+    var g = { id:uid("x"), name:name, present:true, time:nowTime(), extra:true };
+    if (where === "mapa"){
+      var t = findTable(tableId); if (!t) return;
+      t.guests.push(g);
+      publish({ type:"add-map-guest", tableId:tableId, guest:g, v:bump() });
+      renderMapa(); renderTabs(); renderSheet();
+      toast(name + " acrescentado(a) à Mesa " + t.mesa + ", já presente ✓");
+    } else {
+      state.list.push(g);
+      publish({ type:"add-list-guest", guest:g, v:bump() });
+      renderLista(); renderTabs();
+      toast(name + " acrescentado(a) à lista, já presente ✓");
+    }
+  }
+  function setModule(m, publishIt){
+    state.module = m;
+    if (publishIt) publish({ type:"module", module:m, v:bump() });
+    renderAll();
+  }
+  function setPlanta(p){
+    state.planta = p;
+    state.module = p === "casamento" ? "lista" : "mapa";
+    publish({ type:"planta", planta:p, module:state.module, v:bump() });
+    renderAll();
+    toast("Planta do dia: " + plantaLabel() + " — vale para a sala toda.");
+  }
+  function setLed(index, playing){
+    state.ledIndex = index;
+    state.ledPlaying = !!playing;
+    state.ledPlayingBy = playing ? me : "";
+    publish({ type:"led", index:index, playing:state.ledPlaying,
+      playingBy:state.ledPlayingBy, v:bump() });
+    renderLed(); renderTabs();
+  }
+  function manageLedTimer(){
+    var mine = state.ledPlaying && state.ledPlayingBy === me;
+    if (mine && !ledTimer){
+      ledTimer = setInterval(function(){
+        var next = state.ledIndex + 1;
+        if (next >= state.ledCards.length) next = 0;
+        setLed(next, true);
+      }, 6000);
+    } else if (!mine && ledTimer){
+      clearInterval(ledTimer); ledTimer = null;
+    }
+  }
+
+  /* ================= folha / confirmação / toast ================= */
+  function openSheet(tableId){
+    openTableId = tableId;
+    $("sheetOverlay").classList.remove("hidden");
+    renderSheet();
+  }
+  function closeSheet(){
+    openTableId = null;
+    $("sheetOverlay").classList.add("hidden");
+  }
+  var confirmCb = null;
+  function confirmAction(title, text, cb){
+    $("confirmTitle").textContent = title;
+    $("confirmText").textContent = text;
+    confirmCb = cb;
+    $("confirmOverlay").classList.remove("hidden");
+  }
+  var toastTimer = null;
+  function toast(text){
+    var el = $("toast");
+    el.textContent = text;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+  }
+  function copyFromTextarea(id, okText){
+    var ta = $(id);
+    ta.focus(); ta.select();
+    var done = false;
+    try { done = document.execCommand("copy"); } catch(e){ done = false; }
+    toast(done ? okText : "Texto selecionado — segure e toque em Copiar.");
+  }
+
+  /* ================= importação / relatório ================= */
+  function parseMapa(text){
+    var tables = [], current = null;
+    text.split(/\r?\n/).forEach(function(raw){
+      var line = raw.trim();
+      if (!line) return;
+      var pipe = line.split("|").map(function(s){ return s.trim(); });
+      if (pipe.length >= 2 && /^\d+$/.test(pipe[0].replace(/^mesa\s*/i, ""))){
+        current = { id:uid("t"), mesa:pipe[0].replace(/^mesa\s*/i, ""), formando:pipe[1], guests:[] };
+        tables.push(current);
+        if (pipe[2]) splitNames(pipe[2]).forEach(function(n){ current.guests.push(guest(uid("g"), n)); });
+        return;
+      }
+      var m = line.match(/^mesa\s*([0-9]+[a-z]?)\s*[-—–:|]\s*(.+)$/i);
+      if (m){
+        current = { id:uid("t"), mesa:m[1], formando:m[2].trim(), guests:[] };
+        tables.push(current);
+        return;
+      }
+      if (current) splitNames(line).forEach(function(n){ current.guests.push(guest(uid("g"), n)); });
+    });
+    tables.forEach(function(t){
+      var has = t.guests.some(function(g){ return norm(g.name) === norm(t.formando); });
+      if (!has) t.guests.unshift(guest(uid("g"), t.formando));
+    });
+    return tables;
+  }
+  function splitNames(s){
+    return s.split(/[;,]/).map(function(x){
+      return x.replace(/^\s*\d+\s*[.)-]\s*/, "").trim();
+    }).filter(Boolean);
+  }
+  function parseLista(text){
+    var names = [];
+    text.split(/\r?\n/).forEach(function(line){
+      splitNames(line).forEach(function(n){ names.push(n); });
+    });
+    return names.map(function(n){ return guest(uid("g"), n); });
+  }
+  function buildReport(){
+    var d = new Date();
+    var date = ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) +
+      "/" + d.getFullYear() + " às " + nowTime();
+    var mc = mapaCounts(), lc = listaCounts(), lines = [];
+    lines.push("BUFFET Re9 — CERIMONIAL");
+    lines.push(plantaLabel() + " · " + date + " · sala " + formatCode(roomCode));
+    lines.push("");
+    lines.push("MAPA DE MESAS — " + mc.present + " de " + mc.total + " presentes · " +
+      mc.complete + " de " + state.tables.length + " mesas completas");
+    state.tables.forEach(function(t){
+      var p = t.guests.filter(function(g){ return g.present; });
+      var a = t.guests.filter(function(g){ return !g.present; });
+      lines.push("");
+      lines.push("Mesa " + t.mesa + " — " + t.formando + " (" + p.length + "/" + t.guests.length + ")");
+      p.forEach(function(g){ lines.push("  ✓ " + g.name + (g.time ? " (" + g.time + ")" : "") +
+        (g.extra ? " [acrescentado]" : "")); });
+      a.forEach(function(g){ lines.push("  · faltou: " + g.name); });
+    });
+    lines.push("");
+    lines.push("LISTA DE PRESENÇA — " + lc.present + " de " + lc.total + " presentes");
+    state.list.filter(function(g){ return g.present; }).forEach(function(g){
+      lines.push("  ✓ " + g.name + (g.time ? " (" + g.time + ")" : "") +
+        (g.extra ? " [acrescentado]" : ""));
+    });
+    state.list.filter(function(g){ return !g.present; }).forEach(function(g){
+      lines.push("  · faltou: " + g.name);
+    });
+    return lines.join("\n");
+  }
+
+  /* ================= eventos ================= */
+  $("btnCreate").addEventListener("click", function(){
+    joinRoom(genCode(), true, $("roleEntry").value);
+    toast("Sala criada! Passe o código para a equipe.");
+  });
+  $("btnJoin").addEventListener("click", function(){
+    var code = cleanCode($("codeInput").value);
+    if (code.length < 10){
+      $("entryError").textContent = "Confira o código da sala — são 12 letras/números, ex.: K7P4-9QX2-M3RD.";
+      return;
+    }
+    $("entryError").textContent = "";
+    joinRoom(code, false, $("roleJoin").value);
+  });
+  $("codeInput").addEventListener("keydown", function(e){
+    if (e.key === "Enter") $("btnJoin").click();
+  });
+  $("roleApp").addEventListener("change", function(){
+    role = $("roleApp").value;
+    renderPeers(); heartbeat();
+  });
+  $("btnInviteTop").addEventListener("click", function(){
+    $("invitePanel").classList.toggle("hidden");
+    renderPeers();
+    if (!$("invitePanel").classList.contains("hidden"))
+      $("invitePanel").scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  $("btnCloseInvite").addEventListener("click", function(){
+    $("invitePanel").classList.add("hidden");
+  });
+  $("btnCopyInvite").addEventListener("click", function(){
+    copyFromTextarea("inviteText", "Convite copiado — cole no WhatsApp da equipe.");
+  });
+  $("btnFollow").addEventListener("click", function(){
+    followModule = !followModule;
+    $("btnFollow").setAttribute("aria-pressed", followModule ? "true" : "false");
+    $("btnFollow").textContent = "Acompanhar troca de módulo: " + (followModule ? "sim" : "não");
+    toast(followModule
+      ? "Este aparelho acompanha a troca de módulo da base."
+      : "Este aparelho fica no módulo que você escolher.");
+  });
+  document.querySelectorAll("[data-planta]").forEach(function(b){
+    b.addEventListener("click", function(){ setPlanta(b.dataset.planta); });
+  });
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){ setModule(tab.dataset.module, true); });
+  });
+
+  function bindSearch(inputId, btnId, clearId, apply){
+    $(btnId).addEventListener("click", function(){ apply($(inputId).value.trim()); });
+    $(inputId).addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); apply($(inputId).value.trim()); }
+    });
+    $(clearId).addEventListener("click", function(){ $(inputId).value = ""; apply(""); });
+  }
+  bindSearch("mapaSearch", "mapaSearchBtn", "mapaClear", function(q){ mapaQuery = q; renderMapa(); });
+  bindSearch("listaSearch", "listaSearchBtn", "listaClear", function(q){ listaQuery = q; renderLista(); });
+  function bindFilters(id, apply){
+    document.querySelectorAll("#" + id + " button").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll("#" + id + " button").forEach(function(x){
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        apply(b.dataset.f);
+      });
+    });
+  }
+  bindFilters("mapaFilters", function(f){ mapaFilter = f; renderMapa(); });
+  bindFilters("listaFilters", function(f){ listaFilter = f; renderLista(); });
+
+  $("btnCloseSheet").addEventListener("click", closeSheet);
+  $("sheetOverlay").addEventListener("click", function(e){
+    if (e.target === $("sheetOverlay")) closeSheet();
+  });
+  $("btnAddMap").addEventListener("click", function(){
+    var name = $("addMapName").value.trim();
+    if (!name){ toast("Digite o nome do convidado."); return; }
+    var t = findTable(openTableId);
+    confirmAction("Pode acrescentar?",
+      name + " entra na Mesa " + (t ? t.mesa : "") + " já como presente, em todos os aparelhos.",
+      function(){ addExtraGuest(name, "mapa", openTableId); $("addMapName").value = ""; });
+  });
+  $("btnAddList").addEventListener("click", function(){
+    var name = $("addListName").value.trim();
+    if (!name){ toast("Digite o nome do convidado."); return; }
+    confirmAction("Pode acrescentar?",
+      name + " entra na lista já como presente, em todos os aparelhos.",
+      function(){ addExtraGuest(name, "lista", null); $("addListName").value = ""; });
+  });
+
+  $("btnLedNext").addEventListener("click", function(){
+    var next = state.ledIndex + 1;
+    if (next >= state.ledCards.length) next = 0;
+    setLed(next, false);
+  });
+  $("btnLedPrev").addEventListener("click", function(){
+    var prev = state.ledIndex - 1;
+    if (prev < 0) prev = state.ledCards.length - 1;
+    setLed(prev, false);
+  });
+  $("btnLedWait").addEventListener("click", function(){ setLed(-1, false); });
+  $("btnLedPlay").addEventListener("click", function(){
+    if (state.ledPlaying) setLed(state.ledIndex, false);
+    else setLed(state.ledIndex < 0 ? 0 : state.ledIndex, true);
+  });
+  $("btnLedFull").addEventListener("click", function(){
+    var stage = $("ledStage");
+    if (stage.requestFullscreen) stage.requestFullscreen().catch(function(){
+      toast("Tela cheia não abriu neste aparelho — deixe o telão aberto nesta tela.");
+    });
+  });
+  $("btnAddCard").addEventListener("click", function(){
+    var title = $("cardTitle").value.trim();
+    if (!title){ toast("Digite o título do cartão."); return; }
+    state.ledCards.push({ id:uid("c"), kicker:"Buffet Re9", title:title,
+      sub:$("cardSub").value.trim() });
+    $("cardTitle").value = ""; $("cardSub").value = "";
+    publish({ type:"led-cards", cards:state.ledCards, v:bump() });
+    renderLed(); renderTabs();
+    toast("Cartão adicionado à sequência.");
+  });
+
+  $("btnImportMapa").addEventListener("click", function(){
+    var tables = parseMapa($("mapaImport").value);
+    if (!tables.length){
+      toast("Não reconheci o mapa. Use o formato do exemplo: Mesa 1 — Nome do formando.");
+      return;
+    }
+    confirmAction("Importar mapa?",
+      tables.length + " mesas substituem as atuais em todos os aparelhos da sala.",
+      function(){
+        state.tables = tables;
+        bump(); publishState("");
+        renderAll();
+        toast("Mapa importado: " + tables.length + " mesas.");
+      });
+  });
+  $("btnImportLista").addEventListener("click", function(){
+    var list = parseLista($("listaImport").value);
+    if (!list.length){ toast("Cole a lista primeiro — um nome por linha."); return; }
+    confirmAction("Importar lista?",
+      list.length + " nomes substituem a lista atual em todos os aparelhos da sala.",
+      function(){
+        state.list = list;
+        bump(); publishState("");
+        renderAll();
+        toast("Lista importada: " + list.length + " nomes.");
+      });
+  });
+  $("btnGenReport").addEventListener("click", function(){
+    $("reportText").value = buildReport();
+    toast("Relatório gerado.");
+  });
+  $("btnCopyReport").addEventListener("click", function(){
+    if (!$("reportText").value) $("reportText").value = buildReport();
+    copyFromTextarea("reportText", "Relatório copiado.");
+  });
+  $("btnDownloadReport").addEventListener("click", function(){
+    if (!$("reportText").value) $("reportText").value = buildReport();
+    var blob = new Blob([$("reportText").value], { type:"text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "relatorio-cerimonial-re9.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $("btnResetMarks").addEventListener("click", function(){
+    confirmAction("Zerar marcações?",
+      "Todas as presenças do mapa e da lista voltam a zero, em todos os aparelhos.",
+      function(){
+        state.tables.forEach(function(t){ t.guests.forEach(function(g){
+          g.present = false; g.time = ""; }); });
+        state.list.forEach(function(g){ g.present = false; g.time = ""; });
+        bump(); publishState("");
+        renderAll();
+        toast("Marcações zeradas para a sala toda.");
+      });
+  });
+  $("btnRestoreSeed").addEventListener("click", function(){
+    confirmAction("Voltar aos nomes de teste?",
+      "Mesas, lista e sequência do LED voltam aos dados fictícios, em todos os aparelhos.",
+      function(){
+        var planta = state.planta;
+        state = seedState(); state.planta = planta;
+        bump(); publishState("");
+        renderAll();
+        toast("Nomes de teste restaurados.");
+      });
+  });
+  $("btnLeave").addEventListener("click", function(){
+    confirmAction("Sair desta sala?",
+      "Este aparelho volta para a tela inicial. A sala continua para o resto da equipe.",
+      function(){
+        if (es){ try { es.close(); } catch(e){} es = null; }
+        if (heartbeatTimer) clearInterval(heartbeatTimer);
+        if (ledTimer){ clearInterval(ledTimer); ledTimer = null; }
+        roomCode = ""; topic = ""; roomKey = null; peers = {}; connected = false;
+        state = seedState(); stateVersion = 1; authority = false; synced = false;
+        closeSheet();
+        $("app").classList.add("hidden");
+        $("entry").classList.remove("hidden");
+        try { history.replaceState(null, "", "#"); } catch(e){}
+        window.scrollTo(0, 0);
+      });
+  });
+  $("btnConfirmYes").addEventListener("click", function(){
+    $("confirmOverlay").classList.add("hidden");
+    var cb = confirmCb; confirmCb = null;
+    if (cb) cb();
+  });
+  $("btnConfirmNo").addEventListener("click", function(){
+    $("confirmOverlay").classList.add("hidden");
+    confirmCb = null;
+  });
+
+  /* convite por link com #sala=CODIGO entra direto na sala */
+  var hashMatch = String(window.location.hash || "").match(/sala=([A-Za-z0-9-]+)/);
+  if (hashMatch){
+    var code = cleanCode(hashMatch[1]);
+    if (code.length >= 10) joinRoom(code, false, "Recepção");
+    else $("codeInput").value = formatCode(code);
+  }
+})();
+</script>
+</body>
+</html>
