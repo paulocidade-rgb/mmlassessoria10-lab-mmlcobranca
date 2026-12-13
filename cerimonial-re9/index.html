@@ -339,7 +339,7 @@
     <section class="invite hidden" id="invitePanel" aria-label="Convidar equipe">
       <h2>Convidar a equipe</h2>
       <p style="color:var(--muted);margin:0">O convite abaixo já vai <b>completo numa mensagem só</b>:
-        o link para baixar o sistema e o código da sala. É só copiar e colar no WhatsApp da equipe.</p>
+        o link que abre o sistema direto e o código da sala. É só copiar e colar no WhatsApp da equipe.</p>
       <div class="room-code" id="roomCodeBig">—</div>
       <label class="flabel" for="inviteText">Texto pronto para enviar</label>
       <textarea id="inviteText" readonly></textarea>
@@ -530,9 +530,9 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
 <script>
 (function(){
   "use strict";
-  /* Link de download do sistema que vai dentro do convite da equipe.
-     Para trocar quando vencer, altere só esta linha. */
-  var DOWNLOAD_LINK = "https://muse.ai/files/1337074176161775/1644543846976398/wge9vd7ckdxoy83dxnn8gh71/cerimonial-re9-equipe.html";
+  /* Link que abre o sistema direto, dentro do convite da equipe.
+     Para trocar o endereço, altere só esta linha. */
+  var SYSTEM_LINK = "https://raw.githack.com/paulocidade-rgb/mmlassessoria10-lab-mmlcobranca/main/cerimonial-re9/index.html";
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -860,9 +860,10 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
     $("roomCodeBig").textContent = formatCode(code);
     $("inviteText").value =
       "Equipe Re9 — Cerimonial de hoje\n\n" +
-      "1) Baixe o sistema neste link:\n" + DOWNLOAD_LINK + "\n\n" +
-      "2) Abra o arquivo baixado no navegador do celular.\n\n" +
-      "3) Toque em \"Recebi um convite\" e digite o código da sala: " + formatCode(code) + "\n\n" +
+      "1) Abra o sistema neste link:\n" + SYSTEM_LINK + "\n" +
+      "(se aparecer uma telinha do serviço, toque em \"Open the page\")\n\n" +
+      "2) No cartão \"Recebi um convite\", digite o código da sala: " + formatCode(code) +
+      " e toque em \"Entrar na sala\".\n\n" +
       "Aí é só operar: o que você marcar aparece para todo mundo na hora.";
     if (host) $("invitePanel").classList.remove("hidden");
     try { history.replaceState(null, "", "#sala=" + formatCode(code)); } catch(e){}
