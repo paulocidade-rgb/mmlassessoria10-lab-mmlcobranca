@@ -1,6 +1,6 @@
 # Design system
 
-Generated: 2026-10-03T20:29:46.481303+00:00
+Generated: 2026-12-13T22:26:37.338468+00:00
 
 ## Tokens
 - No CSS custom properties found.
