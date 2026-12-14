@@ -174,6 +174,32 @@
     display:inline-block;background:var(--gold-bright);color:#221d12;border-radius:999px;
     font-size:13px;font-weight:900;padding:2px 9px;margin-left:8px;vertical-align:2px;
   }
+  .formando-tag,.baixa-tag,.ref-tag{
+    display:inline-block;border-radius:999px;font-size:13px;font-weight:900;
+    padding:2px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap;
+  }
+  .formando-tag{background:var(--panel);border:2px solid var(--gold);color:var(--gold)}
+  .baixa-tag{background:var(--green);color:#fff}
+  .ref-tag{background:var(--panel);border:2px dashed var(--red);color:var(--red)}
+  .guest-btn.formando{border-color:var(--gold);background:var(--panel2)}
+  .guest-btn.formando.present{background:var(--green-bg);border-color:var(--green)}
+  .guest-btn.ref{border-style:dashed;background:var(--bg)}
+  .guest-btn .detail{display:block;font-size:16px;font-weight:800;margin-top:5px;color:var(--gold)}
+  .guest-btn.ref .detail{color:var(--red)}
+  .mesa-card .multi-note{
+    display:block;margin-top:9px;font-weight:900;font-size:16px;line-height:1.35;
+    color:var(--gold);background:var(--panel2);border:2px dashed var(--gold);
+    border-radius:10px;padding:7px 10px;
+  }
+  .mesa-card .multi-note.ref{color:var(--red);border-color:var(--red)}
+  .mesa-card .lugares-note{display:block;margin-top:7px;font-size:15px;font-weight:800;color:var(--muted)}
+  .sheet-note{
+    background:var(--panel2);border:2px dashed var(--gold);border-radius:12px;
+    padding:11px 14px;font-weight:800;font-size:17px;margin:0 0 14px;
+  }
+  .sheet-group{font-size:20px;margin:18px 0 2px}
+  .sheet-group:first-child{margin-top:0}
+  .sheet-group .muted{color:var(--muted);font-size:16px;font-weight:700}
   .addbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:20px}
   .addbox h3{font-size:22px;margin-bottom:6px}
   .addbox p{margin:0 0 12px;color:var(--muted)}
@@ -234,8 +260,8 @@
   .sheet h2{font-size:29px;line-height:1.15}
   .sheet .sub{color:var(--muted);font-weight:700;margin:4px 0 16px;font-size:18px}
   .sheet-guests{display:grid;gap:10px}
-  .confirm-box{max-width:520px}
-  .confirm-box p{font-size:20px;margin:10px 0 20px}
+  .confirm-box{max-width:660px}
+  .confirm-box p{font-size:19px;margin:10px 0 20px;white-space:pre-line}
   .confirm-box .row .btn{flex:1}
 
   .toast{
@@ -443,12 +469,26 @@
       <details class="tool">
         <summary>Importar mapa de mesas (colar texto)</summary>
         <div class="body">
-          <p>Cole o mapa do cerimonial neste formato. Substitui as mesas atuais em todos os aparelhos da sala.</p>
-          <pre>Mesa 1 — Ana Beatriz Souza
-Carlos Souza; Maria Souza; Pedro Souza
+          <p>Cole o mapa do cerimonial neste formato. Substitui as mesas atuais em todos os aparelhos da sala.
+            <b>Quem tem quantidade ao lado do nome é formando</b> — escreva a quantidade entre parênteses.</p>
+          <pre>Mesa 2 — Marina Alves (25)
+Carlos Alves; Maria Alves; Pedro Alves
 
-Mesa 2 — Bruno Almeida Prado
-Fernanda Prado; Jorge Prado; Sônia Prado</pre>
+Mesa 4 — Marina Alves
+Fernanda Alves; Jorge Alves; Sônia Alves
+
+Mesa 6 — Marina Alves
+Tiago Alves; Paula Alves; André Alves
+
+Mesa 5 — Caio Almeida (10) + Beatriz Almeida (8)
+Caio Almeida: Marcos Almeida; Sônia Almeida
+Beatriz Almeida: Paulo Almeida; Rita Almeida</pre>
+          <p><b>Formando em mais de uma mesa é marcado uma vez só:</b> a baixa fica na
+            <b>primeira mesa</b> dessa pessoa (no exemplo, a Marina dá baixa na Mesa 2) e nas outras mesas
+            ela aparece identificada com <b>“baixa na Mesa 2”</b>, sem marcar de novo e sem contar
+            3 vezes. Mesa com dois formandos: separe os convidados de cada um como no exemplo.
+            Antes de carregar, o sistema <b>mostra as anotações para você conferir</b> — formando
+            repetido, quantidade de lugares e nomes repetidos.</p>
           <textarea id="mapaImport" placeholder="Cole aqui o mapa de mesas…"></textarea>
           <p style="height:4px"></p>
           <button class="btn gold" id="btnImportMapa" type="button">Importar mapa</button>
@@ -499,6 +539,7 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
   <div class="sheet">
     <h2 id="sheetTitle"></h2>
     <p class="sub" id="sheetSub"></p>
+    <p class="sheet-note hidden" id="sheetNote"></p>
     <div class="sheet-guests" id="sheetGuests"></div>
     <div class="addbox">
       <h3>Chegou fora da lista?</h3>
@@ -565,9 +606,44 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
     var tables = rawTables.map(function(r, ti){
       var tid = "t" + (ti + 1);
       var names = [r[1]].concat(r[2]);
-      return { id:tid, mesa:r[0], formando:r[1],
-        guests: names.map(function(n, gi){ return guest(tid + "g" + (gi + 1), n); }) };
+      return { id:tid, mesa:r[0], formando:r[1], formandos:[r[1]],
+        guests: names.map(function(n, gi){
+          var g = guest(tid + "g" + (gi + 1), n);
+          if (gi === 0){ g.formando = true; g.owner = n; }
+          return g;
+        }) };
     });
+    /* Exemplo de teste do caso "formando com mais de uma mesa":
+       Ana Beatriz Souza está nas mesas 1, 9 e 10, mas a baixa dela é
+       uma só, na Mesa 1. Nas mesas 9 e 10 ela aparece identificada. */
+    function extraTable(id, mesa, formando, guests){
+      return { id:id, mesa:mesa, formando:formando, formandos:[formando],
+        guests:[formando].concat(guests).map(function(n, gi){
+          var g = guest(id + "g" + (gi + 1), n);
+          if (gi === 0){ g.formando = true; g.owner = n; }
+          return g;
+        }) };
+    }
+    tables.push(extraTable("t9", "9", "Ana Beatriz Souza",
+      ["Sérgio Souza", "Tânia Souza", "Vera Souza", "Wilson Souza"]));
+    tables.push(extraTable("t10", "10", "Ana Beatriz Souza",
+      ["Yara Souza", "Zilda Souza", "Alan Souza", "Bruna Souza"]));
+    /* Exemplo de teste: mesa com dois formandos, convidados separados. */
+    tables.push({ id:"t11", mesa:"11",
+      formando:"Caio Almeida + Beatriz Almeida",
+      formandos:["Caio Almeida", "Beatriz Almeida"],
+      guests:[
+        ["Caio Almeida", true, "Caio Almeida"],
+        ["Marcos Almeida", false, "Caio Almeida"],
+        ["Sônia Almeida", false, "Caio Almeida"],
+        ["Beatriz Almeida", true, "Beatriz Almeida"],
+        ["Paulo Almeida", false, "Beatriz Almeida"],
+        ["Rita Almeida", false, "Beatriz Almeida"]
+      ].map(function(r, gi){
+        var g = guest("t11g" + (gi + 1), r[0]);
+        g.formando = r[1]; g.owner = r[2];
+        return g;
+      }) });
     var rawList = ["Adriana Costa","Bernardo Alves","Carolina Mendes","Daniel Ribeiro","Elisa Cardoso",
       "Fábio Teixeira","Giovana Ramos","Heitor Barbosa","Isabela Farias","João Pedro Sales",
       "Karina Duarte","Lucas Peixoto","Mariana Couto","Nicolas Braga","Olivia Siqueira",
@@ -910,12 +986,87 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
     for (var i = 0; i < state.list.length; i++) if (state.list[i].id === id) return state.list[i];
     return null;
   }
+  /* ===== formando com mais de uma mesa: baixa única =====
+     A mesma pessoa pode ser formando de várias mesas (ex.: mesas 2, 4 e 6).
+     A baixa dela acontece uma vez só, na primeira mesa em que ela aparece
+     como formando. Nas outras mesas ela aparece identificada ("baixa na
+     Mesa X"), não é marcada de novo e não entra na contagem outra vez. */
+  function formandoNames(t){
+    if (t.formandos && t.formandos.length) return t.formandos.slice();
+    return t.formando ? [t.formando] : [];
+  }
+  function isFormandoGuest(t, g){
+    if (g.formando) return true;
+    return formandoNames(t).some(function(n){ return norm(n) === norm(g.name); });
+  }
+  function formandoGroups(tables){
+    var groups = {}, order = [];
+    function addOccurrence(name, t){
+      var key = norm(name);
+      if (!groups[key]){ groups[key] = { name:name, occurrences:[] }; order.push(key); }
+      var found = null;
+      for (var i = 0; i < t.guests.length; i++)
+        if (norm(t.guests[i].name) === key){ found = t.guests[i]; break; }
+      groups[key].occurrences.push({ table:t, guest:found, name:name });
+    }
+    (tables || state.tables).forEach(function(t){
+      var names = formandoNames(t);
+      names.forEach(function(n){ addOccurrence(n, t); });
+      t.guests.forEach(function(g){
+        if (g.formando && !names.some(function(n){ return norm(n) === norm(g.name); }))
+          addOccurrence(g.name, t);
+      });
+    });
+    return { groups:groups, order:order };
+  }
+  function formandoInfo(t, g, pack){
+    if (!isFormandoGuest(t, g)) return null;
+    pack = pack || formandoGroups();
+    var group = pack.groups[norm(g.name)];
+    if (!group)
+      return { multi:false, primary:true, mesas:[t.mesa], primaryMesa:t.mesa,
+        primaryTableId:t.id, occurrences:[], present:!!g.present,
+        time:g.time || "", name:g.name };
+    var occ = group.occurrences, primary = occ[0];
+    var isPrimary = primary.table.id === t.id &&
+      (!primary.guest || primary.guest.id === g.id);
+    var presentOcc = null;
+    occ.forEach(function(o){ if (o.guest && o.guest.present && !presentOcc) presentOcc = o; });
+    if (primary.guest && primary.guest.present) presentOcc = primary;
+    return { multi:occ.length > 1, primary:isPrimary,
+      mesas:occ.map(function(o){ return o.table.mesa; }),
+      primaryMesa:primary.table.mesa, primaryTableId:primary.table.id,
+      occurrences:occ, present:!!presentOcc,
+      time:presentOcc && presentOcc.guest ? (presentOcc.guest.time || "") : "",
+      name:group.name };
+  }
+  function isCountableGuest(t, g, pack){
+    var info = formandoInfo(t, g, pack);
+    return !(info && info.multi && !info.primary);
+  }
+  function countableGuests(t, pack){
+    return t.guests.filter(function(g){ return isCountableGuest(t, g, pack); });
+  }
+  function effectivePresent(t, g, pack){
+    var info = formandoInfo(t, g, pack);
+    return info ? info.present : !!g.present;
+  }
+  function tablePresentCount(t, pack){
+    return countableGuests(t, pack).filter(function(g){
+      return effectivePresent(t, g, pack);
+    }).length;
+  }
+  function mesasLabel(mesas){
+    return mesas.map(function(m){ return "Mesa " + m; }).join(", ");
+  }
   function mapaCounts(){
+    var pack = formandoGroups();
     var total = 0, present = 0, complete = 0;
     state.tables.forEach(function(t){
-      var p = t.guests.filter(function(g){ return g.present; }).length;
-      total += t.guests.length; present += p;
-      if (t.guests.length && p === t.guests.length) complete++;
+      var countable = countableGuests(t, pack);
+      var p = tablePresentCount(t, pack);
+      total += countable.length; present += p;
+      if (countable.length && p === countable.length) complete++;
     });
     return { total:total, present:present, complete:complete };
   }
@@ -965,13 +1116,40 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
       b.setAttribute("aria-pressed", b.dataset.planta === state.planta ? "true" : "false");
     });
   }
-  function guestBtnHtml(g, attrs){
-    return '<button type="button" class="guest-btn' + (g.present ? " present" : "") + '" ' + attrs + ">" +
-      '<span class="name">' + esc(g.name) +
-        (g.extra ? '<span class="extra-tag">acrescentado</span>' : "") + "</span>" +
-      '<span class="st">' + (g.present
-        ? "✓ Presente" + (g.time ? " · chegou às " + esc(g.time) : "")
-        : "Toque para marcar presença") + "</span></button>";
+  function guestBtnHtml(g, attrs, info){
+    var present = info ? info.present : !!g.present;
+    var time = info ? info.time : (g.time || "");
+    var cls = "guest-btn" + (present ? " present" : "") +
+      (info ? " formando" : "") +
+      (info && info.multi && !info.primary ? " ref" : "");
+    var tags = (g.extra ? '<span class="extra-tag">acrescentado</span>' : "") +
+      (info ? '<span class="formando-tag">formando</span>' : "") +
+      (info && info.multi && info.primary
+        ? '<span class="baixa-tag">★ baixa aqui</span>' : "") +
+      (info && info.multi && !info.primary
+        ? '<span class="ref-tag">★ baixa na Mesa ' + esc(info.primaryMesa) + "</span>" : "");
+    var status, detail = "";
+    if (info && info.multi && !info.primary){
+      status = present
+        ? "✓ Presente — baixa dada na Mesa " + info.primaryMesa +
+            (time ? " · chegou às " + time : "")
+        : "Não marcar aqui — a baixa é na Mesa " + info.primaryMesa;
+      detail = present
+        ? "Mesma pessoa das " + mesasLabel(info.mesas) + " — contada uma vez só."
+        : "Toque para abrir a Mesa " + info.primaryMesa + " e dar a baixa lá.";
+    } else {
+      status = present
+        ? "✓ Presente" + (time ? " · chegou às " + time : "")
+        : "Toque para marcar presença";
+      if (info && info.multi && info.primary)
+        detail = "★ Baixa única aqui — vale para as " + mesasLabel(info.mesas) +
+          ". Nas outras mesas aparece com essa identificação, sem marcar de novo.";
+    }
+    return '<button type="button" class="' + cls + '" ' + attrs + ">" +
+      '<span class="name">' + esc(g.name) + tags + "</span>" +
+      '<span class="st">' + esc(status) + "</span>" +
+      (detail ? '<span class="detail">' + esc(detail) + "</span>" : "") +
+      "</button>";
   }
   function renderMapa(){
     var mc = mapaCounts();
@@ -979,10 +1157,12 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
       ' presentes <span class="muted">· ' + mc.complete + " de " + state.tables.length +
       " mesas completas · " + esc(plantaLabel()) + "</span>";
     var q = norm(mapaQuery);
+    var pack = formandoGroups();
     var html = "";
     state.tables.forEach(function(t){
-      var p = t.guests.filter(function(g){ return g.present; }).length;
-      var complete = t.guests.length > 0 && p === t.guests.length;
+      var countable = countableGuests(t, pack);
+      var p = tablePresentCount(t, pack);
+      var complete = countable.length > 0 && p === countable.length;
       if (mapaFilter === "completas" && !complete) return;
       if (mapaFilter === "incompletas" && complete) return;
       if (q){
@@ -990,13 +1170,36 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
           t.guests.map(function(g){ return g.name; }).join(" "));
         if (hay.indexOf(q) === -1) return;
       }
-      var pct = t.guests.length ? Math.round(p * 100 / t.guests.length) : 0;
+      var pct = countable.length ? Math.round(p * 100 / countable.length) : 0;
+      var notes = "";
+      formandoNames(t).forEach(function(name){
+        var group = pack.groups[norm(name)];
+        if (!group || group.occurrences.length < 2) return;
+        var primary = group.occurrences[0];
+        var mesas = group.occurrences.map(function(o){ return o.table.mesa; });
+        if (primary.table.id === t.id)
+          notes += '<span class="multi-note">★ ' + esc(name) + " tem " +
+            mesas.length + " mesas (" + esc(mesasLabel(mesas)) +
+            ") — a baixa é aqui, uma vez só</span>";
+        else
+          notes += '<span class="multi-note ref">★ ' + esc(name) + " tem " +
+            mesas.length + " mesas — baixa na Mesa " + esc(primary.table.mesa) +
+            ", não marcar aqui</span>";
+      });
+      (t.formandoInfo || []).forEach(function(fi){
+        if (!fi.lugares) return;
+        var group = pack.groups[norm(fi.name)];
+        var multi = group && group.occurrences.length > 1;
+        notes += '<span class="lugares-note">' + esc(fi.name) + ": " + fi.lugares +
+          " lugares" + (multi ? " no total das mesas" : "") + "</span>";
+      });
       html += '<button type="button" class="mesa-card' + (complete ? " complete" : "") +
         '" data-table="' + esc(t.id) + '">' +
         '<span class="mesa-num">Mesa ' + esc(t.mesa) + "</span>" +
         '<span class="formando">' + esc(t.formando) + "</span>" +
-        '<span class="count">' + p + " de " + t.guests.length + " presentes</span>" +
+        '<span class="count">' + p + " de " + countable.length + " presentes</span>" +
         (complete ? ' <span class="done">✓ mesa completa</span>' : "") +
+        notes +
         '<span class="bar"><i style="width:' + pct + '%"></i></span></button>';
     });
     $("mapaGrid").innerHTML = html ||
@@ -1071,16 +1274,85 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
     if (!openTableId) return;
     var t = findTable(openTableId);
     if (!t){ closeSheet(); return; }
-    var p = t.guests.filter(function(g){ return g.present; }).length;
+    var pack = formandoGroups();
+    var countable = countableGuests(t, pack);
+    var p = tablePresentCount(t, pack);
     $("sheetTitle").textContent = "Mesa " + t.mesa + " — " + t.formando;
-    $("sheetSub").textContent = p + " de " + t.guests.length + " presentes" +
-      (p === t.guests.length && t.guests.length ? " · ✓ mesa completa" : "") +
+    $("sheetSub").textContent = p + " de " + countable.length + " presentes" +
+      (p === countable.length && countable.length ? " · ✓ mesa completa" : "") +
       " · toque no nome para marcar";
-    $("sheetGuests").innerHTML = t.guests.map(function(g){
-      return guestBtnHtml(g, 'data-map-guest="' + esc(g.id) + '"');
-    }).join("");
+    var notes = [];
+    formandoNames(t).forEach(function(name){
+      var group = pack.groups[norm(name)];
+      if (!group || group.occurrences.length < 2) return;
+      var primary = group.occurrences[0];
+      var mesas = group.occurrences.map(function(o){ return o.table.mesa; });
+      notes.push(primary.table.id === t.id
+        ? "★ " + name + " tem " + mesas.length + " mesas (" + mesasLabel(mesas) +
+          "). A baixa é aqui, uma vez só — nas outras mesas não marca de novo."
+        : "★ " + name + " tem " + mesas.length + " mesas (" + mesasLabel(mesas) +
+          "). A baixa é na Mesa " + primary.table.mesa + " — aqui não marca de novo.");
+    });
+    var noteEl = $("sheetNote");
+    noteEl.textContent = notes.join(" ");
+    noteEl.classList.toggle("hidden", !notes.length);
+
+    function btnFor(g){
+      var info = formandoInfo(t, g, pack);
+      if (info && info.multi && !info.primary)
+        return guestBtnHtml(g, 'data-ref-table="' + esc(info.primaryTableId) +
+          '" data-ref-name="' + esc(info.name) +
+          '" data-ref-mesa="' + esc(info.primaryMesa) + '"', info);
+      return guestBtnHtml(g, 'data-map-guest="' + esc(g.id) + '"', info);
+    }
+    var names = formandoNames(t);
+    var grouped = names.length > 1 || t.guests.some(function(g){
+      return !!g.owner && !isFormandoGuest(t, g);
+    });
+    var html = "";
+    if (grouped){
+      var assigned = {};
+      names.forEach(function(name){
+        var mine = t.guests.filter(function(g){
+          var isSelf = isFormandoGuest(t, g) && norm(g.name) === norm(name);
+          var isMine = g.owner && norm(g.owner) === norm(name) &&
+            !(isFormandoGuest(t, g) && norm(g.name) !== norm(name));
+          return isSelf || isMine;
+        });
+        mine.forEach(function(g){ assigned[g.id] = 1; });
+        var mineCountable = mine.filter(function(g){ return isCountableGuest(t, g, pack); });
+        var minePresent = mineCountable.filter(function(g){
+          return effectivePresent(t, g, pack);
+        }).length;
+        var selfGuest = mine.filter(function(g){
+          return isFormandoGuest(t, g) && norm(g.name) === norm(name);
+        })[0];
+        var info = selfGuest ? formandoInfo(t, selfGuest, pack) : null;
+        var headingNote = info && info.multi && !info.primary
+          ? "formando · ★ baixa na Mesa " + info.primaryMesa
+          : "formando · " + minePresent + " de " + mineCountable.length + " presentes";
+        html += '<h3 class="sheet-group">' + esc(name) +
+          ' <span class="muted">— ' + esc(headingNote) + "</span></h3>";
+        html += mine.map(btnFor).join("");
+      });
+      var others = t.guests.filter(function(g){ return !assigned[g.id]; });
+      if (others.length){
+        html += '<h3 class="sheet-group">Outros convidados da mesa</h3>';
+        html += others.map(btnFor).join("");
+      }
+    } else {
+      html = t.guests.map(btnFor).join("");
+    }
+    $("sheetGuests").innerHTML = html;
     document.querySelectorAll("[data-map-guest]").forEach(function(btn){
       btn.addEventListener("click", function(){ toggleMapGuest(t.id, btn.dataset.mapGuest); });
+    });
+    document.querySelectorAll("[data-ref-table]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        toast("A baixa de " + btn.dataset.refName + " é na Mesa " +
+          btn.dataset.refMesa + " — abrindo essa mesa.");
+        openSheet(btn.dataset.refTable);
+      });
     });
   }
   function renderAll(){
@@ -1089,9 +1361,36 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
 
   /* ================= ações locais (publicam p/ sala) ================= */
   function toggleMapGuest(tableId, guestId){
-    var g = findMapGuest(tableId, guestId); if (!g) return;
-    g.present = !g.present;
-    g.time = g.present ? nowTime() : "";
+    var t = findTable(tableId), g = findMapGuest(tableId, guestId);
+    if (!t || !g) return;
+    var info = formandoInfo(t, g);
+    if (info && info.multi && !info.primary){
+      /* Nunca baixa a mesma pessoa em duas mesas: leva para a mesa da baixa. */
+      toast("A baixa de " + info.name + " é na Mesa " + info.primaryMesa +
+        " — abrindo essa mesa.");
+      openSheet(info.primaryTableId);
+      return;
+    }
+    var present = !(info ? info.present : g.present);
+    var time = present ? nowTime() : "";
+    if (info && info.multi){
+      /* Baixa única: grava o mesmo estado em todas as mesas do formando,
+         para nenhum aparelho mostrar a pessoa marcada duas vezes. */
+      info.occurrences.forEach(function(o){
+        if (!o.guest) return;
+        o.guest.present = present;
+        o.guest.time = time;
+        publish({ type:"presence-map", tableId:o.table.id, guestId:o.guest.id,
+          present:present, time:time, v:bump() });
+      });
+      renderMapa(); renderTabs(); renderSheet();
+      toast(present
+        ? g.name + " presente ✓ — baixa única, vale para as " + mesasLabel(info.mesas) + "."
+        : g.name + " desmarcado — vale para as " + mesasLabel(info.mesas) + ".");
+      return;
+    }
+    g.present = present;
+    g.time = time;
     publish({ type:"presence-map", tableId:tableId, guestId:guestId,
       present:g.present, time:g.time, v:bump() });
     renderMapa(); renderTabs(); renderSheet();
@@ -1188,31 +1487,186 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
   }
 
   /* ================= importação / relatório ================= */
+  /* "Marina Alves (25)" -> formando com 25 lugares; "Caio (formando)" e
+     "★ Caio" também marcam formando. A quantidade ao lado do nome é o
+     sinal de quem é formando no mapa. */
+  function parsePersonSegment(seg){
+    var s = String(seg || "").trim(), lugares = null, formando = false, m;
+    if (/^[★*]\s*/.test(s)){ formando = true; s = s.replace(/^[★*]\s*/, ""); }
+    for (var i = 0; i < 3; i++){
+      m = s.match(/\((\d+)\s*(?:lugares?|pessoas?)?\)\s*$/i);
+      if (m){ lugares = parseInt(m[1], 10); formando = true; s = s.slice(0, m.index).trim(); continue; }
+      m = s.match(/\((?:formando|formanda)\)\s*$/i);
+      if (m){ formando = true; s = s.slice(0, m.index).trim(); continue; }
+      break;
+    }
+    return { name:s, lugares:lugares, formando:formando };
+  }
+  function makeImportedTable(mesa, formandoPart){
+    var infos = String(formandoPart || "").split(/\s+\+\s+|\s*;\s*/)
+      .map(parsePersonSegment).filter(function(p){ return !!p.name; });
+    return { id:uid("t"), mesa:mesa,
+      formando:infos.map(function(p){ return p.name; }).join(" + "),
+      formandos:infos.map(function(p){ return p.name; }),
+      formandoInfo:infos, guests:[] };
+  }
   function parseMapa(text){
-    var tables = [], current = null;
+    var tables = [], current = null, currentOwner = null;
+    function addGuestName(rawName){
+      var p = parsePersonSegment(rawName);
+      if (!p.name || !current) return;
+      var g = guest(uid("g"), p.name);
+      if (p.formando){
+        g.formando = true; g.owner = p.name;
+        if (!current.formandos.some(function(n){ return norm(n) === norm(p.name); })){
+          current.formandos.push(p.name);
+          current.formandoInfo.push(p);
+          current.formando = current.formandos.join(" + ");
+        }
+      } else if (currentOwner) g.owner = currentOwner;
+      current.guests.push(g);
+    }
     text.split(/\r?\n/).forEach(function(raw){
       var line = raw.trim();
       if (!line) return;
       var pipe = line.split("|").map(function(s){ return s.trim(); });
       if (pipe.length >= 2 && /^\d+$/.test(pipe[0].replace(/^mesa\s*/i, ""))){
-        current = { id:uid("t"), mesa:pipe[0].replace(/^mesa\s*/i, ""), formando:pipe[1], guests:[] };
+        current = makeImportedTable(pipe[0].replace(/^mesa\s*/i, ""), pipe[1]);
+        currentOwner = null;
         tables.push(current);
-        if (pipe[2]) splitNames(pipe[2]).forEach(function(n){ current.guests.push(guest(uid("g"), n)); });
+        if (pipe[2]) splitNames(pipe[2]).forEach(addGuestName);
         return;
       }
       var m = line.match(/^mesa\s*([0-9]+[a-z]?)\s*[-—–:|]\s*(.+)$/i);
       if (m){
-        current = { id:uid("t"), mesa:m[1], formando:m[2].trim(), guests:[] };
+        current = makeImportedTable(m[1], m[2].trim());
+        currentOwner = null;
         tables.push(current);
         return;
       }
-      if (current) splitNames(line).forEach(function(n){ current.guests.push(guest(uid("g"), n)); });
+      if (!current) return;
+      /* "Caio Almeida: Maria; João" ou "[Caio Almeida]" separa os
+         convidados de cada formando numa mesa com mais de um. */
+      var ownerMatch = line.match(/^\[(.+)\]\s*$/) || line.match(/^(.+?)\s*:\s*(.*)$/);
+      if (ownerMatch){
+        var ownerName = parsePersonSegment(ownerMatch[1]).name;
+        var owner = formandoNames(current).filter(function(n){
+          return norm(n) === norm(ownerName);
+        })[0];
+        if (owner){
+          currentOwner = owner;
+          if (ownerMatch[2]) splitNames(ownerMatch[2]).forEach(addGuestName);
+          return;
+        }
+      }
+      splitNames(line).forEach(addGuestName);
     });
     tables.forEach(function(t){
-      var has = t.guests.some(function(g){ return norm(g.name) === norm(t.formando); });
-      if (!has) t.guests.unshift(guest(uid("g"), t.formando));
+      var missing = [];
+      formandoNames(t).forEach(function(name){
+        var existing = t.guests.filter(function(g){
+          return norm(g.name) === norm(name);
+        })[0];
+        if (existing){ existing.formando = true; existing.owner = name; }
+        else {
+          var g = guest(uid("g"), name);
+          g.formando = true; g.owner = name;
+          missing.push(g);
+        }
+      });
+      t.guests = missing.concat(t.guests);
     });
     return tables;
+  }
+  /* Antes de carregar o mapa, questiona as anotações: formando repetido,
+     quantidade de lugares que não bate, mesa com dois formandos e nomes
+     repetidos. Quem confirma é a coordenação, olhando a planta. */
+  function analyzeMapa(tables){
+    var notes = [], pack = formandoGroups(tables);
+    pack.order.forEach(function(key){
+      var group = pack.groups[key], occ = group.occurrences;
+      if (occ.length > 1){
+        var mesas = occ.map(function(o){ return o.table.mesa; });
+        notes.push(group.name + " aparece como formando em " + occ.length +
+          " mesas (" + mesasLabel(mesas) + "). A baixa fica só na Mesa " +
+          occ[0].table.mesa + " (a primeira); nas outras aparece com a identificação " +
+          "como “baixa na Mesa " + occ[0].table.mesa + "”, sem marcar de novo " +
+          "e sem contar " + occ.length + " vezes. Confira se é a mesma pessoa.");
+      }
+      var quantities = [];
+      occ.forEach(function(o){
+        (o.table.formandoInfo || []).forEach(function(fi){
+          if (norm(fi.name) === key && fi.lugares)
+            quantities.push({ mesa:o.table.mesa, lugares:fi.lugares });
+        });
+      });
+      if (quantities.length > 1)
+        notes.push("A quantidade ao lado do nome de " + group.name +
+          " aparece em mais de uma mesa (" + quantities.map(function(q){
+            return q.lugares + " na Mesa " + q.mesa;
+          }).join(", ") + "). Confira na planta: essa quantidade é o total " +
+          "dessa pessoa dividido entre as mesas, ou é a quantidade de cada mesa?");
+      if (quantities.length){
+        var lugares = quantities[0].lugares, counted = 0, ambiguous = false;
+        occ.forEach(function(o){
+          var t = o.table;
+          if (formandoNames(t).length <= 1){
+            counted += countableGuests(t, pack).length;
+          } else {
+            var owned = t.guests.filter(function(g){
+              return g.owner && norm(g.owner) === key &&
+                isCountableGuest(t, g, pack);
+            });
+            var unowned = t.guests.filter(function(g){ return !g.owner; });
+            if (!owned.length && unowned.length) ambiguous = true;
+            counted += owned.length;
+          }
+        });
+        if (!ambiguous && counted !== lugares)
+          notes.push(group.name + " tem " + lugares + " lugares anotados, mas " +
+            "somei " + counted + " nomes nas mesas dessa pessoa (contando uma vez só). " +
+            "Confira se faltam nomes na lista ou se a quantidade é outra coisa.");
+      }
+    });
+    tables.forEach(function(t){
+      var names = formandoNames(t);
+      if (names.length > 1)
+        notes.push("A Mesa " + t.mesa + " tem " + names.length + " formandos (" +
+          names.join(" e ") + "). Cada um tem a própria baixa separada nesta mesa — " +
+          "confira se os convidados de cada um estão separados, e não misturados.");
+      var seen = {}, repeated = [];
+      t.guests.forEach(function(g){
+        var k = norm(g.name);
+        if (seen[k] && repeated.indexOf(g.name) === -1) repeated.push(g.name);
+        seen[k] = 1;
+      });
+      repeated.forEach(function(name){
+        notes.push("O nome " + name + " está repetido dentro da Mesa " + t.mesa +
+          ". Confira se são duas pessoas ou se foi repetição na leitura do mapa.");
+      });
+    });
+    var guestMesas = {}, guestNames = {};
+    tables.forEach(function(t){
+      t.guests.forEach(function(g){
+        if (isFormandoGuest(t, g)) return;
+        var k = norm(g.name);
+        guestNames[k] = g.name;
+        guestMesas[k] = guestMesas[k] || [];
+        if (guestMesas[k].indexOf(t.mesa) === -1) guestMesas[k].push(t.mesa);
+      });
+    });
+    var repeatedGuests = Object.keys(guestMesas).filter(function(k){
+      return guestMesas[k].length > 1;
+    });
+    repeatedGuests.slice(0, 6).forEach(function(k){
+      notes.push("O convidado " + guestNames[k] + " aparece em mais de uma mesa (" +
+        mesasLabel(guestMesas[k]) + "). Se for a mesma pessoa, confira — " +
+        "senão ela pode ser marcada duas vezes.");
+    });
+    if (repeatedGuests.length > 6)
+      notes.push("E mais " + (repeatedGuests.length - 6) +
+        " nomes de convidados repetidos em mesas diferentes — confira na planta.");
+    return notes;
   }
   function splitNames(s){
     return s.split(/[;,]/).map(function(x){
@@ -1236,14 +1690,36 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
     lines.push("");
     lines.push("MAPA DE MESAS — " + mc.present + " de " + mc.total + " presentes · " +
       mc.complete + " de " + state.tables.length + " mesas completas");
+    var pack = formandoGroups();
     state.tables.forEach(function(t){
-      var p = t.guests.filter(function(g){ return g.present; });
-      var a = t.guests.filter(function(g){ return !g.present; });
+      var countable = countableGuests(t, pack);
+      var p = countable.filter(function(g){ return effectivePresent(t, g, pack); });
+      var a = countable.filter(function(g){ return !effectivePresent(t, g, pack); });
       lines.push("");
-      lines.push("Mesa " + t.mesa + " — " + t.formando + " (" + p.length + "/" + t.guests.length + ")");
-      p.forEach(function(g){ lines.push("  ✓ " + g.name + (g.time ? " (" + g.time + ")" : "") +
-        (g.extra ? " [acrescentado]" : "")); });
-      a.forEach(function(g){ lines.push("  · faltou: " + g.name); });
+      lines.push("Mesa " + t.mesa + " — " + t.formando + " (" + p.length + "/" + countable.length + ")");
+      function suffix(g){
+        var info = formandoInfo(t, g, pack), s = "";
+        if (info && info.multi && info.primary)
+          s += " [baixa única — " + mesasLabel(info.mesas) + "]";
+        if (g.owner && norm(g.owner) !== norm(g.name))
+          s += " [grupo de " + g.owner + "]";
+        if (g.extra) s += " [acrescentado]";
+        return s;
+      }
+      p.forEach(function(g){
+        var info = formandoInfo(t, g, pack);
+        var time = info ? info.time : g.time;
+        lines.push("  ✓ " + g.name + (time ? " (" + time + ")" : "") + suffix(g));
+      });
+      a.forEach(function(g){ lines.push("  · faltou: " + g.name + suffix(g)); });
+      t.guests.forEach(function(g){
+        var info = formandoInfo(t, g, pack);
+        if (info && info.multi && !info.primary)
+          lines.push("  · " + g.name + " — mesma pessoa das " +
+            mesasLabel(info.mesas) + "; baixa na Mesa " + info.primaryMesa +
+            ", não conta de novo aqui" +
+            (info.present ? " (presente ✓)" : " (ainda não chegou)"));
+      });
     });
     lines.push("");
     lines.push("LISTA DE PRESENÇA — " + lc.present + " de " + lc.total + " presentes");
@@ -1385,8 +1861,16 @@ Fernanda Prado; Jorge Prado; Sônia Prado</pre>
       toast("Não reconheci o mapa. Use o formato do exemplo: Mesa 1 — Nome do formando.");
       return;
     }
-    confirmAction("Importar mapa?",
-      tables.length + " mesas substituem as atuais em todos os aparelhos da sala.",
+    var notes = analyzeMapa(tables);
+    var text = tables.length + " mesas substituem as atuais em todos os aparelhos da sala.\n\n" +
+      (notes.length
+        ? "Anotações para conferir na planta antes de carregar:\n" +
+          notes.map(function(n){ return "• " + n; }).join("\n") +
+          "\n\nSe estiver de acordo com a planta, toque em “Sim, pode”. " +
+          "Se alguma anotação estiver diferente, toque em “Não”, ajuste o texto e importe de novo."
+        : "Não encontrei formando repetido, quantidade que não bate nem nome " +
+          "repetido para questionar. Se estiver de acordo com a planta, toque em “Sim, pode”.");
+    confirmAction("Confira as anotações do mapa", text,
       function(){
         state.tables = tables;
         bump(); publishState("");
